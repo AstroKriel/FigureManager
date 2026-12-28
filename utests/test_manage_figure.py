@@ -15,11 +15,41 @@ import numpy
 from matplotlib import pyplot as mpl_pyplot
 
 ## local
-from saga import box_positions, manage_figure
+from saga import (
+    annotate_panel,
+    box_positions,
+    manage_figure,
+)
 
 ##
 ## === TEST SUITE
 ##
+
+
+class TestMatplotlibBackend(unittest.TestCase):
+
+    def test_figure_saves_after_its_window_is_closed(
+        self,
+    ):
+        figure, panel = manage_figure.create_figure()
+        ## a box around text is measured when it is made, and again when the figure is saved
+        mpl_pyplot.close(figure)
+        annotate_panel.add_text(
+            panel=panel,
+            x_pos_fraction=0.5,
+            y_pos_fraction=0.5,
+            label="text",
+            box_alpha=0.5,
+            box_edge_fade_em=0.3,
+        )
+        with tempfile.TemporaryDirectory() as temp_dir:
+            figure_path = Path(temp_dir) / "figure.png"
+            manage_figure.save_and_close_figure(
+                figure=figure,
+                figure_path=figure_path,
+                verbose=False,
+            )
+            self.assertTrue(figure_path.is_file())
 
 
 class TestSaveAndCloseFigure_Closing(unittest.TestCase):

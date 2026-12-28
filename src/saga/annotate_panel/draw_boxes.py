@@ -23,7 +23,11 @@ from numpy import typing as numpy_typing
 from heimdall import validate_types
 
 ## local
-from saga import manage_figure, style_figure
+from saga import (
+    layout_figure,
+    manage_figure,
+    style_figure,
+)
 from saga.annotate_panel import color_types
 
 ##
@@ -326,11 +330,11 @@ def add_box_around(
         renderer: mpl_RendererBase | None,
     ) -> mpl_transforms.Bbox:
         if renderer is None:
-            renderer = panel.figure.canvas.get_renderer()  # pyright: ignore[reportAttributeAccessIssue]
+            renderer = layout_figure.get_renderer(figure=layout_figure.get_figure(panels=[panel]))
         artist_extent = artist.get_tightbbox(renderer)
         if artist_extent is None:
             artist_extent = mpl_transforms.Bbox.null()
-        padding_px = float(renderer.points_to_pixels(padding_pt))  # pyright: ignore[reportArgumentType, reportOptionalMemberAccess]
+        padding_px = float(renderer.points_to_pixels(padding_pt))  # pyright: ignore[reportArgumentType]
         return artist_extent.padded(padding_px)
 
     if edge_fade_em == 0.0:
@@ -370,8 +374,8 @@ def add_faded_text_box(
 
     Text keeps its size when saving refits the figure, so the box measured now still fits it then.
     """
-    figure = panel.figure
-    renderer = figure.canvas.get_renderer()  # pyright: ignore[reportAttributeAccessIssue]
+    figure = layout_figure.get_figure(panels=[panel])
+    renderer = layout_figure.get_renderer(figure=figure)
     text_extent = text.get_window_extent(renderer=renderer)
     padding_px = padding_pt * figure.dpi / 72.0
     anchor_px = panel.transAxes.transform(text.get_position())

@@ -14,6 +14,7 @@ from matplotlib import artist as mpl_artist
 from matplotlib import backend_bases as mpl_backend_bases
 from matplotlib import figure as mpl_figure
 from matplotlib import transforms as mpl_transforms
+from matplotlib.backends import backend_agg as mpl_backend_agg
 
 ## personal (remote)
 from heimdall import validate_types
@@ -83,8 +84,20 @@ def get_renderer(
     *,
     figure: mpl_figure.Figure,
 ) -> mpl_backend_bases.RendererBase:
-    """The renderer `figure` was last drawn with."""
-    return figure.canvas.get_renderer()  # pyright: ignore[reportAttributeAccessIssue]
+    """
+    The renderer that measures how large the artists of `figure` are drawn.
+
+    Only an Agg canvas can measure. A figure loses its own when its window is closed, and some
+    backends never give it one, so such a figure borrows one here.
+    """
+    figure_canvas = figure.canvas
+    if isinstance(figure_canvas, mpl_backend_agg.FigureCanvasAgg):
+        return figure_canvas.get_renderer()
+    else:
+        ## making a canvas attaches it to the figure, so the figure is given its own back
+        renderer = mpl_backend_agg.FigureCanvasAgg(figure).get_renderer()
+        figure.set_canvas(figure_canvas)
+        return renderer
 
 
 def compute_panel_pixel_bounding_box(

@@ -16,4 +16,5 @@ from .resolved_layouts import register_shared_label as register_shared_label
 from .place_colorbars import PanelBounds as PanelBounds
 from .place_colorbars import compute_colorbar_thickness_fraction as compute_colorbar_thickness_fraction
 from .place_colorbars import compute_neighbour_panel_fractional_bounds as compute_neighbour_panel_fractional_bounds
+from .measure_overflow import get_renderer as get_renderer
 from .fit_figure import fit_figure_to_content as fit_figure_to_content
