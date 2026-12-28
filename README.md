@@ -51,7 +51,7 @@ manage_figure.save_and_close_figure(
 
 The panel is an ordinary matplotlib `Axes`. For a page of another width, make a `style_figure.FigureLayout` of your own.
 
-> **Note:** importing `manage_figure` switches matplotlib to its `Agg` backend, which saves figures and does not open windows.
+> **Note:** to look at a figure before it is saved, call `pyplot.show()` first; resizing its window also resizes the figure. On a machine without a display, figures are saved and no window opens.
 
 ### Drawing a 2D array
 

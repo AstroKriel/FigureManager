@@ -1,14 +1,6 @@
 ## { MODULE
 
 ##
-## === WORKSPACE SETUP
-##
-
-import matplotlib
-
-matplotlib.use("Agg", force=True)
-
-##
 ## === DEPENDENCIES
 ##
 

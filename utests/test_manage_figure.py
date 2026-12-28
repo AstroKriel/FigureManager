@@ -5,6 +5,9 @@
 ##
 
 ## stdlib
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -22,11 +25,64 @@ from saga import (
 )
 
 ##
+## === HELPER FUNCTIONS
+##
+
+
+def _run_in_new_process(
+    *,
+    code: str,
+    backend_name: str | None = None,
+) -> str:
+    """Run `code` with no display in reach, and return what it printed; `backend_name` is the user's own choice."""
+    env_vars = {
+        name: value
+        for name, value in os.environ.items() if name not in ("DISPLAY", "WAYLAND_DISPLAY", "MPLBACKEND")
+    }
+    if backend_name is not None:
+        env_vars["MPLBACKEND"] = backend_name
+    result = subprocess.run(
+        [sys.executable, "-c", code],
+        env=env_vars,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return result.stdout.strip()
+
+
+##
 ## === TEST SUITE
 ##
 
 
 class TestMatplotlibBackend(unittest.TestCase):
+
+    def test_chosen_backend_is_kept(
+        self,
+    ):
+        printed_text = _run_in_new_process(
+            code="import matplotlib; from saga import manage_figure; print(matplotlib.get_backend())",
+            backend_name="svg",
+        )
+        self.assertEqual(
+            printed_text,
+            "svg",
+        )
+
+    def test_figure_saves_without_a_display(
+        self,
+    ):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            figure_path = Path(temp_dir) / "figure.png"
+            _run_in_new_process(
+                code=(
+                    "from saga import manage_figure;"
+                    " figure, _ = manage_figure.create_figure();"
+                    f" manage_figure.save_and_close_figure(figure=figure, figure_path={str(figure_path)!r})"
+                ),
+            )
+            self.assertTrue(figure_path.is_file())
 
     def test_figure_saves_after_its_window_is_closed(
         self,
