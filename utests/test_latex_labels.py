@@ -50,6 +50,24 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             latex_labels.LatexLabel(content=r"\mathrm{rms")
 
+    def test_rejects_a_brace_closed_before_it_opens(
+        self,
+    ):
+        with self.assertRaises(ValueError):
+            latex_labels.LatexLabel(content=r"a}b{")
+
+    def test_escaped_braces_do_not_need_a_partner(
+        self,
+    ):
+        latex_label = latex_labels.LatexLabel(content=r"\left\{ x_{i} \right.")
+        self.assertEqual(latex_label.label, r"$\left\{ x_{i} \right.$")
+
+    def test_brace_after_a_line_break_is_not_escaped(
+        self,
+    ):
+        with self.assertRaises(ValueError):
+            latex_labels.LatexLabel(content=r"a \\{b")
+
 
 class TestFormatPowerOfTen(unittest.TestCase):
 
