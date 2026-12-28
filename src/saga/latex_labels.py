@@ -42,7 +42,8 @@ def _check_braces_are_balanced(
 
 @dataclasses.dataclass(frozen=True)
 class LatexLabel:
-    """Raw LaTeX math-mode content, without the surrounding `$` delimiters.
+    """
+    Raw LaTeX math-mode content, without the surrounding `$` delimiters.
 
     Combine labels by embedding `.content` into a new `LatexLabel`, then read `.label`
     once, at the point a string actually needs to be handed to a plot.
@@ -55,15 +56,15 @@ class LatexLabel:
     ) -> None:
         validate_types.ensure_nonempty_string(
             param=self.content,
-            param_name="<content>",
+            param_name="content",
         )
         if "$" in self.content:
             raise ValueError(
-                f"`<content>` must not include `$`; read `.label` once instead of embedding it, got: {self.content!r}.",
+                f"`content` must not include `$`; read `.label` once instead of embedding it; got `{self.content}`.",
             )
         braces_are_balanced = _check_braces_are_balanced(self.content)
         if not braces_are_balanced:
-            raise ValueError(f"`<content>` has unbalanced braces: {self.content!r}.")
+            raise ValueError(f"`content` must have balanced braces; got `{self.content}`.")
 
     @property
     def label(
@@ -85,13 +86,13 @@ def format_power_of_ten(
     """Write `value` as `a \\times 10^{b}`, dropping trailing zeros in `a` and the `1 \\times` when `a` is one."""
     validate_types.ensure_finite_scalar(
         param=value,
-        param_name="<value>",
+        param_name="value",
     )
     if value == 0:
-        raise ValueError("`<value>` must be nonzero; zero has no power of ten.")
+        raise ValueError("`value` must be nonzero; zero has no power of ten.")
     validate_types.ensure_finite_int(
         param=num_significant_digits,
-        param_name="<num_significant_digits>",
+        param_name="num_significant_digits",
         require_positive=True,
         allow_zero=False,
     )
