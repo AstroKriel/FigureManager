@@ -3,7 +3,7 @@
 """
 Draws a vortex three ways, as arrows, streamlines, and contours over its vorticity, with one colorbar across the row.
 
-Run it with `uv run demos/demo_2d_arrays.py`.
+Run it with `uv run demos/demo_2d_arrays.py`; the figure is saved next to it. To make the one in `gallery/`, set `SAVE_TO_GALLERY` first.
 """
 
 ##
@@ -36,8 +36,11 @@ from saga import (
 ## === CONSTANTS
 ##
 
+SAVE_TO_GALLERY = False  # `True` saves a larger version to `gallery/`
+OUTPUT_DIR = Path(__file__).parents[1] / "gallery" if SAVE_TO_GALLERY else Path(__file__).parent
+PIXELS_PER_CM = 160.0 if SAVE_TO_GALLERY else 80.0
+
 NUM_CELLS = 192
-PIXELS_PER_CM = 160.0
 DOMAIN_BOUNDS = bounds_types.StrictlyIncreasingBounds(
     lower=-1.0,
     upper=1.0,
@@ -221,7 +224,7 @@ def main() -> None:
     )
     manage_figure.save_and_close_figure(
         figure=figure,
-        figure_path=Path(__file__).parent / "2d-arrays.png",
+        figure_path=OUTPUT_DIR / "2d-arrays.png",
         pixels_per_cm=PIXELS_PER_CM,
     )
 

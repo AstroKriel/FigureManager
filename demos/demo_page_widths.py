@@ -3,7 +3,7 @@
 """
 Draws a figure for the full width of a page and one for half of it, with text of the same size in both.
 
-Run it with `uv run demos/demo_page_widths.py`.
+Run it with `uv run demos/demo_page_widths.py`; the figures are saved next to it. To make the ones in `gallery/`, set `SAVE_TO_GALLERY` first.
 """
 
 ##
@@ -34,14 +34,17 @@ from saga import (
 ## === CONSTANTS
 ##
 
+SAVE_TO_GALLERY = False  # `True` saves a larger version to `gallery/`
+OUTPUT_DIR = Path(__file__).parents[1] / "gallery" if SAVE_TO_GALLERY else Path(__file__).parent
+## the same density for both figures, so the half-page file is exactly half as wide in
+## pixels and any difference in the text is real rather than resampling
+PIXELS_PER_CM = 160.0 if SAVE_TO_GALLERY else 80.0
+
 SEED = 42
 NUM_POINTS = 40
 X_RANGE = (-5.0, 5.0)
 X_SCATTER = 0.25
 
-## the same density for both figures, so the half-page file is exactly half as wide in
-## pixels and any difference in the text is real rather than resampling
-PIXELS_PER_CM = 160.0
 ## the width over height of the panel as it is drawn
 PANEL_ASPECT = 1.426
 
@@ -284,12 +287,11 @@ def add_residual_inset(
 def main() -> None:
     style_figure.set_figure_params()
     all_series = generate_all_series()
-    figures_dir = Path(__file__).parent
     ## the full page carries every series and the residual inset; the half page carries a
     ## single series in one colour, so the two can be compared on text size alone
-    for label, figure_layout, is_full_page in (
-        ("full page", style_figure.FULL_PAGE_FIGURE_LAYOUT, True),
-        ("half page", style_figure.HALF_PAGE_FIGURE_LAYOUT, False),
+    for page_width, figure_layout, is_full_page in (
+        ("full", style_figure.FULL_PAGE_FIGURE_LAYOUT, True),
+        ("half", style_figure.HALF_PAGE_FIGURE_LAYOUT, False),
     ):
         figure, panel = manage_figure.create_figure(
             figure_layout=figure_layout,
@@ -327,7 +329,7 @@ def main() -> None:
             )
         manage_figure.save_and_close_figure(
             figure=figure,
-            figure_path=figures_dir / f"page-width-{label.replace(' ', '-')}.png",
+            figure_path=OUTPUT_DIR / f"scatter-page-width={page_width}.png",
             pixels_per_cm=PIXELS_PER_CM,
             verbose=False,
         )
