@@ -2,6 +2,19 @@
 
 A figure drawn at one size and shrunk to fit a page ends up with text that is too small to read, and annotations placed by hand move whenever the figure changes. `saga` draws matplotlib figures at the width they are printed at, so that text keeps the size it was given, and fits the margins to the labels when a figure is saved. It also covers styling, colour palettes, colorbars, legends, text, and boxes, along with plots of 2D arrays and binned distributions. It takes plain arrays, and works in any project that uses matplotlib.
 
+The same plot for the full width of a page (left) and for half of it (right), with text of the same size in both:
+
+<p align="center">
+  <img src="gallery/scatter-page-width=full.png" width="65%" alt="Three scattered series on a figure as wide as the page, with two legends and an inset" />
+  <img src="gallery/scatter-page-width=half.png" width="32.5%" alt="One scattered series on a figure half as wide as the page, with text of the same size" />
+</p>
+
+A 2D array under arrows, streamlines, and contours, with one colorbar across the row:
+
+<p align="center">
+  <img src="gallery/2d-arrays.png" width="98%" alt="The vorticity of a vortex drawn three times, under arrows, streamlines, and contours, below one shared colorbar" />
+</p>
+
 ---
 
 ## Getting set up
@@ -110,6 +123,7 @@ FigureManager/
 │       ├── layout_figure/  # margins, gaps, and fitting a figure to its labels
 │       └── style_figure/  # themes, text sizes, and page widths
 ├── demos/  # scripts that show how to use it
+├── gallery/  # the figures shown above
 └── utests/  # unit tests
 ```
 
