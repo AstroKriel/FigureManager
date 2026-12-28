@@ -1,0 +1,62 @@
+[project]
+name = "saga"
+version = "0.1.0"
+description = "saga: matplotlib figures sized for the page, with styling, colour palettes, and annotations"
+readme = "README.md"
+authors = [{ name = "Neco Kriel", email = "necokriel@gmail.com" }]
+requires-python = ">=3.11"
+dependencies = [
+    "cmasher>=1.9.2",
+    "cycler>=0.12",
+    "heimdall[arrays]",
+    "huginn",
+    "matplotlib>=3.11",
+    "numpy>=2.2.4",
+]
+
+## heimdall and huginn are pinned to a commit until their first tagged release
+[tool.uv.sources]
+heimdall = { git = "https://github.com/AstroKriel/TypeValidator.git", rev = "68c0ead12ef13a93c3d694cc50b9f5a1d51d98b1" }
+huginn = { git = "https://github.com/AstroKriel/TerminalInterface.git", rev = "56da50fcf4eb080bac26e5a5e4143a3d4a4b6ee0" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+sources = ["src"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/saga"]
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.0",
+    "pytest>=9.0.2",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["utests"]
+
+[tool.basedpyright]
+include = ["src", "utests", "demos"]
+extraPaths = ["src"]
+pythonVersion = "3.11"
+
+## --- rules to enforce
+reportMissingImports = true
+reportMissingTypeStubs = false  # third-party packages rarely ship stubs
+
+## --- rules to suppress
+reportAny = "none"  # numpy arrays and matplotlib artists hold values of any type
+reportExplicitAny = "none"  # numpy arrays and matplotlib artists hold values of any type
+reportImplicitOverride = "none"  # `typing.override` needs Python 3.12; saga supports 3.11
+reportImplicitStringConcatenation = "none"  # valid style for long error messages
+reportImportCycles = "none"  # each package `__init__.py` re-exports the modules that it is built from
+reportPrivateUsage = "none"  # tests check private helpers directly
+reportUnannotatedClassAttribute = "none"  # the Enum groups in `box_positions` are plain class attributes
+reportUnknownArgumentType = "none"  # cascade from the partly untyped matplotlib stubs
+reportUnknownMemberType = "none"  # cascade from the partly untyped matplotlib stubs
+reportUnknownVariableType = "none"  # cascade from the partly untyped matplotlib stubs
+reportUnusedCallResult = "none"  # matplotlib setters return artists that are not needed
