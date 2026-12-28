@@ -1,3 +1,120 @@
 # FigureManager (`saga`; goddess of history)
 
-Matplotlib figures sized for the page. The code moves here from `jormi`.
+A figure drawn at one size and shrunk to fit a page ends up with text that is too small to read, and annotations placed by hand move whenever the figure changes. `saga` draws matplotlib figures at the width they are printed at, so that text keeps the size it was given, and fits the margins to the labels when a figure is saved. It also covers styling, colour palettes, colorbars, legends, text, and boxes, along with plots of 2D arrays and binned distributions. It takes plain arrays, and works in any project that uses matplotlib.
+
+---
+
+## Getting set up
+
+To work on the package itself:
+
+```bash
+git clone git@github.com:AstroKriel/FigureManager.git
+cd FigureManager
+uv sync
+```
+
+To use it in another project, name it in that project's `pyproject.toml`, pinned to a commit:
+
+```toml
+dependencies = ["saga"]
+
+[tool.uv.sources]
+saga = { git = "https://github.com/AstroKriel/FigureManager.git", rev = "<commit-hash>" }
+```
+
+LaTeX sets the text when it is installed; otherwise matplotlib does. Joining frames into a video needs `ffmpeg`.
+
+---
+
+## Quick start
+
+### Drawing a figure for a page
+
+```python
+import numpy
+
+from saga import manage_figure, style_figure
+
+figure, panel = manage_figure.create_figure(
+    figure_layout=style_figure.HALF_PAGE_FIGURE_LAYOUT,
+)
+x_values = numpy.linspace(0.0, 10.0, 200)
+panel.plot(x_values, numpy.sin(x_values))
+panel.set_xlabel(r"$x$")
+panel.set_ylabel(r"$\sin(x)$")
+manage_figure.save_and_close_figure(
+    figure=figure,
+    figure_path="sine.png",
+)
+```
+
+The panel is an ordinary matplotlib `Axes`. For a page of another width, make a `style_figure.FigureLayout` of your own.
+
+> **Note:** importing `manage_figure` switches matplotlib to its `Agg` backend, which saves figures and does not open windows.
+
+### Drawing a 2D array
+
+```python
+import numpy
+from heimdall import bounds_types
+
+from saga import manage_figure, plot_data
+
+axis_bounds = bounds_types.StrictlyIncreasingBounds(
+    lower=0.0,
+    upper=1.0,
+)
+figure, panel = manage_figure.create_figure(panel_aspect_ratio=1.0)
+plot_data.plot_2d_array(
+    panel=panel,
+    array_2d=numpy.random.default_rng(seed=1).random((32, 32)),
+    array_axes=plot_data.ArrayAxes(
+        data_format="xy",
+        axis0_bounds=axis_bounds,
+        axis1_bounds=axis_bounds,
+    ),
+    colorbar_label="value",
+)
+manage_figure.save_and_close_figure(
+    figure=figure,
+    figure_path="array.png",
+)
+```
+
+### Running every demo
+
+```bash
+uv run demos/run_all.py
+```
+
+---
+
+## Running the test suite
+
+```bash
+uv run pytest
+uv run basedpyright
+```
+
+---
+
+## Project layout
+
+```text
+FigureManager/
+├── src/
+│   └── saga/  # making and saving figures, and drawing data on them
+│       ├── annotate_panel/  # text, boxes, legends, and curves
+│       ├── color_palettes/  # sequential, diverging, and discrete palettes
+│       ├── layout_figure/  # margins, gaps, and fitting a figure to its labels
+│       └── style_figure/  # themes, text sizes, and page widths
+├── demos/  # scripts that show how to use it
+└── utests/  # unit tests
+```
+
+---
+
+## License
+
+This project is licensed under the MIT License; see the [LICENSE.md](./LICENSE.md) file for details.
