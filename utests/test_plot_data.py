@@ -17,7 +17,11 @@ from numpy.typing import NDArray
 from heimdall import bounds_types
 
 ## local
-from saga import manage_figure, plot_data
+from saga import (
+    color_palettes,
+    manage_figure,
+    plot_data,
+)
 
 ##
 ## === CONSTANTS
@@ -31,6 +35,12 @@ _AXIS1_BOUNDS = bounds_types.StrictlyIncreasingBounds(
     lower=-2.0,
     upper=2.0,
 )
+
+## values and texture of an image
+_IMAGE_SHAPE = (4, 8)
+_RANDOM_GENERATOR = numpy.random.default_rng(seed=1)
+_ARRAY_2D = _RANDOM_GENERATOR.random(_IMAGE_SHAPE)
+_TEXTURE_ARRAY_2D = _RANDOM_GENERATOR.random(_IMAGE_SHAPE)
 
 ##
 ## === HELPER FUNCTIONS
@@ -270,6 +280,117 @@ class TestInferredColorbarBounds(unittest.TestCase):
         min_value, max_value = self._draw_and_get_value_bounds(array_2d=array_2d)
         self.assertAlmostEqual(min_value, 0.99)
         self.assertAlmostEqual(max_value, 10.1)
+
+
+class TestTexturedImage(unittest.TestCase):
+
+    def tearDown(
+        self,
+    ):
+        mpl_pyplot.close("all")
+
+    def _draw_image(
+        self,
+        *,
+        array_2d: NDArray[numpy.float64],
+        texture_array_2d: NDArray[numpy.float64] | None,
+        texture_strength: float = 0.6,
+        data_format: plot_data.DataFormat = "xy",
+    ) -> tuple[NDArray[numpy.float64], color_palettes.ColorPalette]:
+        _, panel = manage_figure.create_figure()
+        palette = plot_data.plot_2d_array(
+            panel=panel,
+            array_2d=array_2d,
+            array_axes=_make_array_axes(data_format=data_format),
+            texture_array_2d=texture_array_2d,
+            texture_strength=texture_strength,
+            add_colorbar=False,
+        )
+        image = panel.get_images()[0]
+        masked_image_array = image.get_array()
+        assert masked_image_array is not None
+        image_array = numpy.ma.getdata(masked_image_array)
+        return image_array.astype(numpy.float64), palette
+
+    def test_no_texture_draws_the_values_themselves(
+        self,
+    ):
+        image_array, _ = self._draw_image(
+            array_2d=_ARRAY_2D,
+            texture_array_2d=None,
+        )
+        numpy.testing.assert_array_equal(image_array, _ARRAY_2D.T)
+
+    def test_each_pixel_is_darkened_by_its_own_texture(
+        self,
+    ):
+        for data_format in ("xy", "ij"):
+            with self.subTest(data_format=data_format):
+                image_array, palette = self._draw_image(
+                    array_2d=_ARRAY_2D,
+                    texture_array_2d=_TEXTURE_ARRAY_2D,
+                    texture_strength=0.5,
+                    data_format=data_format,
+                )
+                normalised_values = palette.mpl_norm(_ARRAY_2D)
+                colors = palette.mpl_cmap(normalised_values)[..., :3]
+                expected_brightness = 0.5 + 0.5 * _TEXTURE_ARRAY_2D
+                expected_colors = colors * expected_brightness[..., numpy.newaxis]
+                if data_format == "xy":
+                    expected_colors = numpy.swapaxes(expected_colors, 0, 1)
+                numpy.testing.assert_allclose(image_array[..., :3], expected_colors)
+
+    def test_full_texture_leaves_the_colours_unchanged(
+        self,
+    ):
+        image_array, palette = self._draw_image(
+            array_2d=_ARRAY_2D,
+            texture_array_2d=numpy.ones(_IMAGE_SHAPE),
+        )
+        normalised_values = palette.mpl_norm(_ARRAY_2D.T)
+        expected_colors = palette.mpl_cmap(normalised_values)
+        numpy.testing.assert_allclose(image_array, expected_colors)
+
+    def test_nan_cell_stays_clear(
+        self,
+    ):
+        array_2d = _ARRAY_2D.copy()
+        array_2d[1, 2] = numpy.nan
+        image_array, _ = self._draw_image(
+            array_2d=array_2d,
+            texture_array_2d=_TEXTURE_ARRAY_2D,
+        )
+        opacities = image_array[..., 3]
+        self.assertEqual(opacities[2, 1], 0.0)
+        num_clear_pixels = numpy.count_nonzero(opacities == 0.0)
+        self.assertEqual(num_clear_pixels, 1)
+
+    def test_rejects_invalid_texture(
+        self,
+    ):
+        invalid_texture_arrays = {
+            "other shape": numpy.ones((8, 4)),
+            "above 1": numpy.full(_IMAGE_SHAPE, 1.5),
+            "below 0": numpy.full(_IMAGE_SHAPE, -0.5),
+            "nan": numpy.full(_IMAGE_SHAPE, numpy.nan),
+        }
+        for texture_name, texture_array_2d in invalid_texture_arrays.items():
+            with self.subTest(texture=texture_name), self.assertRaises(ValueError):
+                self._draw_image(
+                    array_2d=_ARRAY_2D,
+                    texture_array_2d=texture_array_2d,
+                )
+
+    def test_rejects_strength_outside_unit_range(
+        self,
+    ):
+        for texture_strength in (-0.1, 1.1):
+            with self.subTest(texture_strength=texture_strength), self.assertRaises(ValueError):
+                self._draw_image(
+                    array_2d=_ARRAY_2D,
+                    texture_array_2d=_TEXTURE_ARRAY_2D,
+                    texture_strength=texture_strength,
+                )
 
 
 class TestPlotPDF(unittest.TestCase):
