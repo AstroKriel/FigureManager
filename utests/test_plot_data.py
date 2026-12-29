@@ -17,7 +17,11 @@ from numpy.typing import NDArray
 from heimdall import bounds_types
 
 ## local
-from saga import color_palettes, manage_figure, plot_data
+from saga import (
+    color_palettes,
+    manage_figure,
+    plot_data,
+)
 
 ##
 ## === CONSTANTS
@@ -32,8 +36,11 @@ _AXIS1_BOUNDS = bounds_types.StrictlyIncreasingBounds(
     upper=2.0,
 )
 
-## values and shading of a 4 x 8 image
-_ARRAY_2D, _SHADING_2D = numpy.random.default_rng(seed=1).random((2, 4, 8))
+## values and shading of an image
+_IMAGE_SHAPE = (4, 8)
+_RANDOM_GENERATOR = numpy.random.default_rng(seed=1)
+_ARRAY_2D = _RANDOM_GENERATOR.random(_IMAGE_SHAPE)
+_SHADING_2D = _RANDOM_GENERATOR.random(_IMAGE_SHAPE)
 
 ##
 ## === HELPER FUNCTIONS
@@ -299,9 +306,11 @@ class TestShadedImage(unittest.TestCase):
             shading_contrast=shading_contrast,
             add_colorbar=False,
         )
-        image_array = panel.get_images()[0].get_array()
-        assert image_array is not None
-        return numpy.asarray(numpy.ma.getdata(image_array), dtype=numpy.float64), palette
+        image = panel.get_images()[0]
+        masked_image_array = image.get_array()
+        assert masked_image_array is not None
+        image_array = numpy.ma.getdata(masked_image_array)
+        return image_array.astype(numpy.float64), palette
 
     def test_no_shading_draws_the_values_themselves(
         self,
@@ -323,8 +332,10 @@ class TestShadedImage(unittest.TestCase):
                     shading_contrast=0.5,
                     data_format=data_format,
                 )
-                colors = palette.mpl_cmap(palette.mpl_norm(_ARRAY_2D))[..., :3]
-                expected_colors = colors * (0.5 + 0.5 * _SHADING_2D)[..., numpy.newaxis]
+                normalised_values = palette.mpl_norm(_ARRAY_2D)
+                colors = palette.mpl_cmap(normalised_values)[..., :3]
+                expected_brightness = 0.5 + 0.5 * _SHADING_2D
+                expected_colors = colors * expected_brightness[..., numpy.newaxis]
                 if data_format == "xy":
                     expected_colors = numpy.swapaxes(expected_colors, 0, 1)
                 numpy.testing.assert_allclose(image_array[..., :3], expected_colors)
@@ -334,9 +345,11 @@ class TestShadedImage(unittest.TestCase):
     ):
         image_array, palette = self._draw_image(
             array_2d=_ARRAY_2D,
-            shading_2d=numpy.ones((4, 8)),
+            shading_2d=numpy.ones(_IMAGE_SHAPE),
         )
-        numpy.testing.assert_allclose(image_array, palette.mpl_cmap(palette.mpl_norm(_ARRAY_2D.T)))
+        normalised_values = palette.mpl_norm(_ARRAY_2D.T)
+        expected_colors = palette.mpl_cmap(normalised_values)
+        numpy.testing.assert_allclose(image_array, expected_colors)
 
     def test_nan_cell_stays_clear(
         self,
@@ -349,16 +362,17 @@ class TestShadedImage(unittest.TestCase):
         )
         opacities = image_array[..., 3]
         self.assertEqual(opacities[2, 1], 0.0)
-        self.assertEqual(numpy.count_nonzero(opacities == 0.0), 1)
+        num_clear_pixels = numpy.count_nonzero(opacities == 0.0)
+        self.assertEqual(num_clear_pixels, 1)
 
     def test_rejects_invalid_shading(
         self,
     ):
         invalid_shadings = {
             "other shape": numpy.ones((8, 4)),
-            "above 1": numpy.full((4, 8), 1.5),
-            "below 0": numpy.full((4, 8), -0.5),
-            "nan": numpy.full((4, 8), numpy.nan),
+            "above 1": numpy.full(_IMAGE_SHAPE, 1.5),
+            "below 0": numpy.full(_IMAGE_SHAPE, -0.5),
+            "nan": numpy.full(_IMAGE_SHAPE, numpy.nan),
         }
         for shading_name, shading_2d in invalid_shadings.items():
             with self.subTest(shading=shading_name), self.assertRaises(ValueError):

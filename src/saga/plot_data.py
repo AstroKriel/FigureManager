@@ -313,7 +313,8 @@ def _compute_shaded_image(
     palette: color_palettes.ColorPalette,
 ) -> numpy_typing.NDArray[typing.Any]:
     """Colour `array_view` by `palette`, then darken it by `shading_view`; the opacity of each pixel is kept."""
-    image = numpy.array(palette.mpl_cmap(palette.mpl_norm(array_view)))
+    normalised_values = palette.mpl_norm(array_view)
+    image = numpy.array(palette.mpl_cmap(normalised_values))
     brightness = 1.0 - shading_contrast * (1.0 - shading_view)
     image[..., :3] *= brightness[..., numpy.newaxis]
     return image
@@ -392,12 +393,13 @@ def plot_2d_array(
             shading_contrast=shading_contrast,
             array_2d=array_2d,
         )
+        shading_view = as_plot_view(
+            data_array=shading_2d,
+            array_axes=array_axes,
+        )
         image = _compute_shaded_image(
             array_view=array_view,
-            shading_view=as_plot_view(
-                data_array=shading_2d,
-                array_axes=array_axes,
-            ),
+            shading_view=shading_view,
             shading_contrast=shading_contrast,
             palette=palette,
         )
