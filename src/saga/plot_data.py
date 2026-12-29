@@ -43,7 +43,7 @@ DataFormat: typing.TypeAlias = typing.Literal["xy", "ij"]
 ## === GLOBAL PARAMS
 ##
 
-DEFAULT_SHADING_CONTRAST: float = 0.6
+DEFAULT_TEXTURE_STRENGTH: float = 0.6
 
 ##
 ## === DATA TYPES
@@ -272,50 +272,50 @@ def _compute_colorbar_value_bounds(
         )
 
 
-def _ensure_valid_shading(
+def _ensure_valid_texture(
     *,
-    shading_2d: numpy_typing.NDArray[typing.Any],
-    shading_contrast: float,
+    texture_array_2d: numpy_typing.NDArray[typing.Any],
+    texture_strength: float,
     array_2d: numpy_typing.NDArray[typing.Any],
 ) -> None:
     validate_arrays.ensure_same_shape(
-        array_a=shading_2d,
+        array_a=texture_array_2d,
         array_b=array_2d,
-        param_name_a="shading_2d",
+        param_name_a="texture_array_2d",
         param_name_b="array_2d",
     )
     validate_arrays.ensure_finite_array(
-        array=shading_2d,
-        param_name="shading_2d",
+        array=texture_array_2d,
+        param_name="texture_array_2d",
     )
     validate_arrays.ensure_in_bounds_array(
-        array=shading_2d,
+        array=texture_array_2d,
         min_value=0.0,
         max_value=1.0,
-        param_name="shading_2d",
+        param_name="texture_array_2d",
     )
     validate_types.ensure_finite_float(
-        param=shading_contrast,
-        param_name="shading_contrast",
+        param=texture_strength,
+        param_name="texture_strength",
         allow_none=False,
         require_positive=True,
         allow_zero=True,
     )
-    if shading_contrast > 1.0:
-        raise ValueError(f"`shading_contrast` must be at most 1; got {shading_contrast}.")
+    if texture_strength > 1.0:
+        raise ValueError(f"`texture_strength` must be at most 1; got {texture_strength}.")
 
 
-def _compute_shaded_image(
+def _compute_textured_image(
     *,
     array_view: numpy_typing.NDArray[typing.Any],
-    shading_view: numpy_typing.NDArray[typing.Any],
-    shading_contrast: float,
+    texture_view: numpy_typing.NDArray[typing.Any],
+    texture_strength: float,
     palette: color_palettes.ColorPalette,
 ) -> numpy_typing.NDArray[typing.Any]:
-    """Colour `array_view` by `palette`, then darken it by `shading_view`; the opacity of each pixel is kept."""
+    """Colour `array_view` by `palette`, then darken it by `texture_view`; the opacity of each pixel is kept."""
     normalised_values = palette.mpl_norm(array_view)
     image = numpy.array(palette.mpl_cmap(normalised_values))
-    brightness = 1.0 - shading_contrast * (1.0 - shading_view)
+    brightness = 1.0 - texture_strength * (1.0 - texture_view)
     image[..., :3] *= brightness[..., numpy.newaxis]
     return image
 
@@ -334,8 +334,8 @@ def plot_2d_array(
     colorbar_bounds: bounds_types.IncreasingBounds | None = None,
     palette_config: add_color.PaletteConfig | None = None,
     alpha: float = 1.0,
-    shading_2d: numpy_typing.NDArray[typing.Any] | None = None,
-    shading_contrast: float = DEFAULT_SHADING_CONTRAST,
+    texture_array_2d: numpy_typing.NDArray[typing.Any] | None = None,
+    texture_strength: float = DEFAULT_TEXTURE_STRENGTH,
     add_colorbar: bool = True,
     colorbar_label: str | None = None,
     colorbar_side: box_positions.Positions.PositionLike = box_positions.Positions.Side.Right,
@@ -349,13 +349,13 @@ def plot_2d_array(
 
     Parameters
     ---
-    - `shading_2d`:
+    - `texture_array_2d`:
         Texture to darken the image by, such as a line integral convolution; same shape and
         indexing as `array_2d`, with values from 0 (darkest) to 1 (unchanged). The colorbar
         shows the colours before they are darkened.
 
-    - `shading_contrast`:
-        Between 0 and 1; the share of its brightness that a pixel loses where `shading_2d` is 0.
+    - `texture_strength`:
+        Between 0 and 1; the share of its brightness that a pixel loses where `texture_array_2d` is 0.
     """
     if palette_config is None:
         palette_config = add_color.SequentialPaletteConfig()
@@ -385,22 +385,22 @@ def plot_2d_array(
             config=palette_config,
             value_bounds=value_bounds,
         )
-    if shading_2d is None:
+    if texture_array_2d is None:
         image = array_view
     else:
-        _ensure_valid_shading(
-            shading_2d=shading_2d,
-            shading_contrast=shading_contrast,
+        _ensure_valid_texture(
+            texture_array_2d=texture_array_2d,
+            texture_strength=texture_strength,
             array_2d=array_2d,
         )
-        shading_view = as_plot_view(
-            data_array=shading_2d,
+        texture_view = as_plot_view(
+            data_array=texture_array_2d,
             array_axes=array_axes,
         )
-        image = _compute_shaded_image(
+        image = _compute_textured_image(
             array_view=array_view,
-            shading_view=shading_view,
-            shading_contrast=shading_contrast,
+            texture_view=texture_view,
+            texture_strength=texture_strength,
             palette=palette,
         )
     ## matplotlib ignores `cmap` and `norm` for an image that already holds colours
