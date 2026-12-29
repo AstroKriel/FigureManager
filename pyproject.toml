@@ -16,8 +16,8 @@ dependencies = [
 
 ## heimdall and huginn are pinned to a commit until their first tagged release
 [tool.uv.sources]
-heimdall = { git = "https://github.com/AstroKriel/TypeValidator.git", rev = "68c0ead12ef13a93c3d694cc50b9f5a1d51d98b1" }
-huginn = { git = "https://github.com/AstroKriel/TerminalInterface.git", rev = "56da50fcf4eb080bac26e5a5e4143a3d4a4b6ee0" }
+heimdall = { git = "https://github.com/AstroKriel/TypeValidator.git", rev = "0529890c8a3e9e11bc2d26561adabb5c88d61e9d" }
+huginn = { git = "https://github.com/AstroKriel/TerminalInterface.git", rev = "4e86a4d7f95cfe19f1f9a22f551d37b4a241d7f2" }
 
 [build-system]
 requires = ["hatchling"]
