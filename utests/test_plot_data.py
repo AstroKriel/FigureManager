@@ -299,8 +299,9 @@ class TestShadedImage(unittest.TestCase):
             shading_contrast=shading_contrast,
             add_colorbar=False,
         )
-        image_array = numpy.ma.getdata(panel.get_images()[0].get_array())
-        return numpy.asarray(image_array, dtype=numpy.float64), palette
+        image_array = panel.get_images()[0].get_array()
+        assert image_array is not None
+        return numpy.asarray(numpy.ma.getdata(image_array), dtype=numpy.float64), palette
 
     def test_no_shading_draws_the_values_themselves(
         self,
