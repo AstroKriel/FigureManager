@@ -17,7 +17,7 @@ from numpy.typing import NDArray
 from heimdall import bounds_types
 
 ## local
-from saga import manage_figure, plot_data
+from saga import color_palettes, manage_figure, plot_data
 
 ##
 ## === CONSTANTS
@@ -31,6 +31,9 @@ _AXIS1_BOUNDS = bounds_types.StrictlyIncreasingBounds(
     lower=-2.0,
     upper=2.0,
 )
+
+## values and shading of a 4 x 8 image
+_ARRAY_2D, _SHADING_2D = numpy.random.default_rng(seed=1).random((2, 4, 8))
 
 ##
 ## === HELPER FUNCTIONS
@@ -270,6 +273,109 @@ class TestInferredColorbarBounds(unittest.TestCase):
         min_value, max_value = self._draw_and_get_value_bounds(array_2d=array_2d)
         self.assertAlmostEqual(min_value, 0.99)
         self.assertAlmostEqual(max_value, 10.1)
+
+
+class TestShadedImage(unittest.TestCase):
+
+    def tearDown(
+        self,
+    ):
+        mpl_pyplot.close("all")
+
+    def _draw_image(
+        self,
+        *,
+        array_2d: NDArray[numpy.float64],
+        shading_2d: NDArray[numpy.float64] | None,
+        shading_contrast: float = 0.6,
+        data_format: plot_data.DataFormat = "xy",
+    ) -> tuple[NDArray[numpy.float64], color_palettes.ColorPalette]:
+        _, panel = manage_figure.create_figure()
+        palette = plot_data.plot_2d_array(
+            panel=panel,
+            array_2d=array_2d,
+            array_axes=_make_array_axes(data_format=data_format),
+            shading_2d=shading_2d,
+            shading_contrast=shading_contrast,
+            add_colorbar=False,
+        )
+        image_array = numpy.ma.getdata(panel.get_images()[0].get_array())
+        return numpy.asarray(image_array, dtype=numpy.float64), palette
+
+    def test_no_shading_draws_the_values_themselves(
+        self,
+    ):
+        image_array, _ = self._draw_image(
+            array_2d=_ARRAY_2D,
+            shading_2d=None,
+        )
+        numpy.testing.assert_array_equal(image_array, _ARRAY_2D.T)
+
+    def test_each_pixel_is_darkened_by_its_own_shading(
+        self,
+    ):
+        for data_format in ("xy", "ij"):
+            with self.subTest(data_format=data_format):
+                image_array, palette = self._draw_image(
+                    array_2d=_ARRAY_2D,
+                    shading_2d=_SHADING_2D,
+                    shading_contrast=0.5,
+                    data_format=data_format,
+                )
+                colors = palette.mpl_cmap(palette.mpl_norm(_ARRAY_2D))[..., :3]
+                expected_colors = colors * (0.5 + 0.5 * _SHADING_2D)[..., numpy.newaxis]
+                if data_format == "xy":
+                    expected_colors = numpy.swapaxes(expected_colors, 0, 1)
+                numpy.testing.assert_allclose(image_array[..., :3], expected_colors)
+
+    def test_full_shading_leaves_the_colours_unchanged(
+        self,
+    ):
+        image_array, palette = self._draw_image(
+            array_2d=_ARRAY_2D,
+            shading_2d=numpy.ones((4, 8)),
+        )
+        numpy.testing.assert_allclose(image_array, palette.mpl_cmap(palette.mpl_norm(_ARRAY_2D.T)))
+
+    def test_nan_cell_stays_clear(
+        self,
+    ):
+        array_2d = _ARRAY_2D.copy()
+        array_2d[1, 2] = numpy.nan
+        image_array, _ = self._draw_image(
+            array_2d=array_2d,
+            shading_2d=_SHADING_2D,
+        )
+        opacities = image_array[..., 3]
+        self.assertEqual(opacities[2, 1], 0.0)
+        self.assertEqual(numpy.count_nonzero(opacities == 0.0), 1)
+
+    def test_rejects_invalid_shading(
+        self,
+    ):
+        invalid_shadings = {
+            "other shape": numpy.ones((8, 4)),
+            "above 1": numpy.full((4, 8), 1.5),
+            "below 0": numpy.full((4, 8), -0.5),
+            "nan": numpy.full((4, 8), numpy.nan),
+        }
+        for shading_name, shading_2d in invalid_shadings.items():
+            with self.subTest(shading=shading_name), self.assertRaises(ValueError):
+                self._draw_image(
+                    array_2d=_ARRAY_2D,
+                    shading_2d=shading_2d,
+                )
+
+    def test_rejects_contrast_outside_unit_range(
+        self,
+    ):
+        for shading_contrast in (-0.1, 1.1):
+            with self.subTest(shading_contrast=shading_contrast), self.assertRaises(ValueError):
+                self._draw_image(
+                    array_2d=_ARRAY_2D,
+                    shading_2d=_SHADING_2D,
+                    shading_contrast=shading_contrast,
+                )
 
 
 class TestPlotPDF(unittest.TestCase):
