@@ -1,6 +1,6 @@
 ## { SCRIPT
 """
-Draws a vortex three ways, as arrows, streamlines, and contours over its vorticity, with one colorbar across the row.
+Draws four swirls three ways, as arrows, streamlines, and contours over their curl, with one colorbar across the row.
 
 Run it with `uv run demos/demo_2d_arrays.py`; the figure is saved next to it. To make the one in `gallery/`, set `SAVE_TO_GALLERY` first.
 """
@@ -69,9 +69,9 @@ Y_TICKS = (
 ## the colorbar above them
 PANEL_GAP_PT = 4.0
 
-## the vorticity of the vortex below peaks at 2 pi, so pinning the bounds here lets the
+## the curl of the swirls below peaks at 2 pi, so pinning the bounds here lets the
 ## panels and the shared colorbar build the same palette from the same numbers
-VORTICITY_BOUNDS = bounds_types.IncreasingBounds(
+CURL_BOUNDS = bounds_types.IncreasingBounds(
     lower=-2.0 * numpy.pi,
     upper=2.0 * numpy.pi,
 )
@@ -84,18 +84,18 @@ OVERLAY_COLOR = "black"
 ##
 
 
-def generate_vortex() -> tuple[NDArray[Any], NDArray[Any], NDArray[Any]]:
+def generate_swirls() -> tuple[NDArray[Any], NDArray[Any], NDArray[Any]]:
     """
-    A Taylor-Green vortex, returned as its two velocity components and its vorticity.
+    Four swirls that turn in alternate directions, returned as their two components and their curl.
 
     Every array is indexed [rows, cols], which is what the plot functions call "ij".
     """
     axis_values = numpy.linspace(DOMAIN_BOUNDS.lower, DOMAIN_BOUNDS.upper, NUM_CELLS)
     grid_x, grid_y = numpy.meshgrid(axis_values, axis_values, indexing="xy")
-    velocity_x = numpy.sin(numpy.pi * grid_x) * numpy.cos(numpy.pi * grid_y)
-    velocity_y = -numpy.cos(numpy.pi * grid_x) * numpy.sin(numpy.pi * grid_y)
-    vorticity = 2.0 * numpy.pi * numpy.sin(numpy.pi * grid_x) * numpy.sin(numpy.pi * grid_y)
-    return velocity_x, velocity_y, vorticity
+    swirl_x = numpy.sin(numpy.pi * grid_x) * numpy.cos(numpy.pi * grid_y)
+    swirl_y = -numpy.cos(numpy.pi * grid_x) * numpy.sin(numpy.pi * grid_y)
+    curl = 2.0 * numpy.pi * numpy.sin(numpy.pi * grid_x) * numpy.sin(numpy.pi * grid_y)
+    return swirl_x, swirl_y, curl
 
 
 ##
@@ -106,14 +106,14 @@ def generate_vortex() -> tuple[NDArray[Any], NDArray[Any], NDArray[Any]]:
 def draw_backdrop(
     *,
     panel: manage_figure.Panel,
-    vorticity: NDArray[Any],
+    curl: NDArray[Any],
 ) -> None:
-    """Draw the vorticity every panel shares, leaving its colorbar to the caller."""
+    """Draw the curl that every panel shares, leaving its colorbar to the caller."""
     plot_data.plot_2d_array(
         panel=panel,
-        array_2d=vorticity,
+        array_2d=curl,
         array_axes=ARRAY_AXES,
-        colorbar_bounds=VORTICITY_BOUNDS,
+        colorbar_bounds=CURL_BOUNDS,
         palette_config=PALETTE_CONFIG,
         add_colorbar=False,
     )
@@ -132,7 +132,7 @@ def add_shared_colorbar(
         panels=panel_row,
         palette=add_color.make_palette(
             config=PALETTE_CONFIG,
-            value_bounds=VORTICITY_BOUNDS,
+            value_bounds=CURL_BOUNDS,
         ),
         label=label,
         colorbar_side=box_positions.Positions.Side.Top,
@@ -148,7 +148,7 @@ def add_shared_colorbar(
 
 
 def main() -> None:
-    velocity_x, velocity_y, vorticity = generate_vortex()
+    swirl_x, swirl_y, curl = generate_swirls()
     ## the top margin holds the shared colorbar, its tick labels and its label; the gaps
     ## given here also place the colorbar, since it neighbours the panels
     figure, panel_grid = manage_figure.create_figure(
@@ -165,21 +165,21 @@ def main() -> None:
     for panel in panel_row:
         draw_backdrop(
             panel=panel,
-            vorticity=vorticity,
+            curl=curl,
         )
     panel_row[0].set_ylabel(r"$y$")
     plot_data.plot_2d_quiver(
         panel=panel_row[0],
-        array_2d_rows=velocity_y,
-        array_2d_cols=velocity_x,
+        array_2d_rows=swirl_y,
+        array_2d_cols=swirl_x,
         array_axes=ARRAY_AXES,
         num_quivers=14,
         color=OVERLAY_COLOR,
     )
     plot_data.plot_2d_streamlines(
         panel=panel_row[1],
-        array_2d_rows=velocity_y,
-        array_2d_cols=velocity_x,
+        array_2d_rows=swirl_y,
+        array_2d_cols=swirl_x,
         array_axes=ARRAY_AXES,
         streamline_width_pt=0.6,
         streamline_density=1.1,
@@ -187,7 +187,7 @@ def main() -> None:
     )
     plot_data.plot_2d_contours(
         panel=panel_row[2],
-        array_2d=vorticity,
+        array_2d=curl,
         array_axes=ARRAY_AXES,
         levels=9,
         color=OVERLAY_COLOR,
@@ -212,7 +212,7 @@ def main() -> None:
             panel.set_yticklabels([])
     add_shared_colorbar(
         panel_row=panel_row,
-        label=r"$\omega_z$",
+        label="curl",
     )
     manage_figure.save_and_close_figure(
         figure=figure,

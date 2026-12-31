@@ -1,8 +1,8 @@
 ## { SCRIPT
 """
-Draws one orbit frame by frame, and joins the frames into a video; needs `ffmpeg`.
+Draws a marker going around a circle, frame by frame, and joins the frames into a video; needs `ffmpeg`.
 
-Run it with `uv run demos/demo_orbit_animation.py`.
+Run it with `uv run demos/demo_animation.py`.
 """
 
 ##
@@ -37,9 +37,9 @@ from saga import (
 NUM_FRAMES = 60
 FRAMES_PER_SECOND = 30
 
-ORBIT_RADIUS = 1.0
-ORBIT_COLOR = "red"
-## room around the orbit, so the marker never touches the panel frame
+CIRCLE_RADIUS = 1.0
+MARKER_COLOR = "red"
+## room around the circle, so the marker never touches the panel frame
 AXIS_LIMIT = 1.25
 
 PIXELS_PER_CM = 100.0
@@ -52,12 +52,12 @@ PANEL_ASPECT = 1.0
 ##
 
 
-def generate_orbit_path() -> tuple[NDArray[Any], NDArray[Any]]:
+def generate_circle_path() -> tuple[NDArray[Any], NDArray[Any]]:
     """The circle the marker travels along, closed so it joins back on itself."""
     angles = numpy.linspace(0.0, 2.0 * numpy.pi, 256)
     return (
-        ORBIT_RADIUS * numpy.cos(angles),
-        ORBIT_RADIUS * numpy.sin(angles),
+        CIRCLE_RADIUS * numpy.cos(angles),
+        CIRCLE_RADIUS * numpy.sin(angles),
     )
 
 
@@ -79,7 +79,7 @@ def draw_frame(
     path_x_values: NDArray[Any],
     path_y_values: NDArray[Any],
 ) -> None:
-    """Draw the marker at `angle` along the orbit, and save it as one frame."""
+    """Draw the marker at `angle` along the circle, and save it as one frame."""
     figure, panel = manage_figure.create_figure(
         panel_aspect_ratio=PANEL_ASPECT,
         panel_width_cm=PANEL_WIDTH_CM,
@@ -91,11 +91,11 @@ def draw_frame(
         linestyle="-",
     )
     panel.plot(
-        ORBIT_RADIUS * numpy.cos(angle),
-        ORBIT_RADIUS * numpy.sin(angle),
+        CIRCLE_RADIUS * numpy.cos(angle),
+        CIRCLE_RADIUS * numpy.sin(angle),
         marker="o",
         ls="",
-        color=ORBIT_COLOR,
+        color=MARKER_COLOR,
     )
     annotate_panel.add_text(
         panel=panel,
@@ -144,7 +144,7 @@ def main() -> None:
     frames_dir = demo_dir / "frames"
     frames_dir.mkdir(exist_ok=True)
     clear_stale_frames(frames_dir=frames_dir)
-    path_x_values, path_y_values = generate_orbit_path()
+    path_x_values, path_y_values = generate_circle_path()
     frame_angles = compute_frame_angles()
     for frame_index, angle in enumerate(frame_angles):
         draw_frame(
@@ -155,7 +155,7 @@ def main() -> None:
             path_y_values=path_y_values,
         )
     manage_log.log_outcome(
-        "Drew one period of the orbit.",
+        "Drew one trip around the circle.",
         status=manage_log.OutcomeStatus.SUCCESS,
         items={
             "frames": f"{NUM_FRAMES}",
@@ -164,7 +164,7 @@ def main() -> None:
     )
     manage_figure.animate_frames_to_video(
         frames_dir=frames_dir,
-        video_path=demo_dir / "orbit.mp4",
+        video_path=demo_dir / "animation.mp4",
         frames_per_second=FRAMES_PER_SECOND,
     )
 

@@ -12,7 +12,7 @@ The same plot for the full width of a page (left) and for half of it (right), wi
 A 2D array under arrows, streamlines, and contours, with one colorbar across the row:
 
 <p align="center">
-  <img src="gallery/2d-arrays.png" width="98%" alt="The vorticity of a vortex drawn three times, under arrows, streamlines, and contours, below one shared colorbar" />
+  <img src="gallery/2d-arrays.png" width="98%" alt="Four swirls drawn three times over their curl, under arrows, streamlines, and contours, below one shared colorbar" />
 </p>
 
 ---
