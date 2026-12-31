@@ -56,20 +56,10 @@ def _compute_edge_fade_alphas(
     x_offsets = numpy.abs(numpy.arange(width_px) + 0.5 - half_width) - (half_width - corner_radius)
     y_offsets = numpy.abs(numpy.arange(height_px) + 0.5 - half_height) - (half_height - corner_radius)
     x_grid, y_grid = numpy.meshgrid(x_offsets, y_offsets)
-    outside_distances = numpy.hypot(
-        numpy.maximum(x_grid, 0.0),
-        numpy.maximum(y_grid, 0.0),
-    )
-    inside_distances = numpy.minimum(
-        numpy.maximum(x_grid, y_grid),
-        0.0,
-    )
+    outside_distances = numpy.hypot(numpy.maximum(x_grid, 0.0), numpy.maximum(y_grid, 0.0))
+    inside_distances = numpy.minimum(numpy.maximum(x_grid, y_grid), 0.0)
     distances_from_edge = corner_radius - outside_distances - inside_distances
-    fade_fractions = numpy.clip(
-        distances_from_edge / edge_fade_px,
-        0.0,
-        1.0,
-    )
+    fade_fractions = numpy.clip(distances_from_edge / edge_fade_px, 0.0, 1.0)
     return alpha * fade_fractions
 
 
@@ -122,11 +112,7 @@ class _FadedBox(mpl_image.BboxImage):
         rgba_sarray[..., :3] = self._rgb
         rgba_sarray[..., 3] = edge_fade_alphas
         self.set_data(rgba_sarray)
-        return super().make_image(
-            renderer,
-            magnification,
-            unsampled,
-        )
+        return super().make_image(renderer, magnification, unsampled)
 
 
 class _OutlinedBox(mpl_patches.FancyBboxPatch):
@@ -162,12 +148,7 @@ class _OutlinedBox(mpl_patches.FancyBboxPatch):
     ) -> None:
         box_extent = self._measure_extent(renderer)
         corner_radius_px = float(renderer.points_to_pixels(self._corner_radius_pt))  # pyright: ignore[reportArgumentType]
-        self.set_bounds(
-            box_extent.x0,
-            box_extent.y0,
-            box_extent.width,
-            box_extent.height,
-        )
+        self.set_bounds(box_extent.x0, box_extent.y0, box_extent.width, box_extent.height)
         self.set_boxstyle(
             "round",
             pad=0.0,
@@ -253,18 +234,10 @@ def add_box(
         panel.add_artist(rectangle)
         return rectangle
     else:
-        box_bounds = mpl_transforms.Bbox.from_bounds(
-            x_min,
-            y_min,
-            width,
-            height,
-        )
+        box_bounds = mpl_transforms.Bbox.from_bounds(x_min, y_min, width, height)
         edge_fade_pt = edge_fade_em * figure_params.text_size_params.annotation_size_pt
         faded_box = _FadedBox(
-            bbox=mpl_transforms.TransformedBbox(
-                box_bounds,
-                panel.transAxes,
-            ),
+            bbox=mpl_transforms.TransformedBbox(box_bounds, panel.transAxes),
             color=color,
             alpha=alpha,
             edge_fade_pt=edge_fade_pt,
@@ -391,16 +364,10 @@ def add_faded_text_box(
     ])
     ## `transAxes` maps panel fractions to pixels affinely, which is what the translation needs
     axes_transform = typing.cast(mpl_transforms.Affine2DBase, panel.transAxes)
-    anchor_translation = mpl_transforms.ScaledTranslation(
-        *text.get_position(),
-        axes_transform,
-    )
+    anchor_translation = mpl_transforms.ScaledTranslation(*text.get_position(), axes_transform)
     anchored_transform = figure.dpi_scale_trans + anchor_translation
     faded_box = _FadedBox(
-        bbox=mpl_transforms.TransformedBbox(
-            box_bounds,
-            anchored_transform,
-        ),
+        bbox=mpl_transforms.TransformedBbox(box_bounds, anchored_transform),
         color=color,
         alpha=alpha,
         edge_fade_pt=edge_fade_pt,

@@ -126,10 +126,7 @@ class DivergingPalette(ColorPalette):
         self,
         value_bounds: bounds_types.IncreasingBounds,
     ) -> "DivergingPalette":
-        return dataclasses.replace(
-            self,
-            value_bounds=value_bounds,
-        )
+        return dataclasses.replace(self, value_bounds=value_bounds)
 
     def with_mid_value(
         self,

@@ -87,14 +87,8 @@ class TestArrayAxes(unittest.TestCase):
             axis0_bounds=_AXIS0_BOUNDS,
             axis1_bounds=_AXIS1_BOUNDS,
         )
-        self.assertEqual(
-            array_axes.x_bounds,
-            _AXIS0_BOUNDS,
-        )
-        self.assertEqual(
-            array_axes.y_bounds,
-            _AXIS1_BOUNDS,
-        )
+        self.assertEqual(array_axes.x_bounds, _AXIS0_BOUNDS)
+        self.assertEqual(array_axes.y_bounds, _AXIS1_BOUNDS)
 
     def test_ij_maps_axis0_to_y(
         self,
@@ -104,14 +98,8 @@ class TestArrayAxes(unittest.TestCase):
             axis0_bounds=_AXIS0_BOUNDS,
             axis1_bounds=_AXIS1_BOUNDS,
         )
-        self.assertEqual(
-            array_axes.x_bounds,
-            _AXIS1_BOUNDS,
-        )
-        self.assertEqual(
-            array_axes.y_bounds,
-            _AXIS0_BOUNDS,
-        )
+        self.assertEqual(array_axes.x_bounds, _AXIS1_BOUNDS)
+        self.assertEqual(array_axes.y_bounds, _AXIS0_BOUNDS)
 
     def test_rejects_unknown_data_format(
         self,
@@ -164,27 +152,15 @@ class TestPlot2DArrayAxisLimits(unittest.TestCase):
         self,
     ):
         x_limits, y_limits = self._draw_and_get_axis_limits(data_format="xy")
-        self.assertEqual(
-            x_limits,
-            (0.0, 1.0),
-        )
-        self.assertEqual(
-            y_limits,
-            (-2.0, 2.0),
-        )
+        self.assertEqual(x_limits, (0.0, 1.0))
+        self.assertEqual(y_limits, (-2.0, 2.0))
 
     def test_ij_draws_axis0_along_y(
         self,
     ):
         x_limits, y_limits = self._draw_and_get_axis_limits(data_format="ij")
-        self.assertEqual(
-            x_limits,
-            (-2.0, 2.0),
-        )
-        self.assertEqual(
-            y_limits,
-            (0.0, 1.0),
-        )
+        self.assertEqual(x_limits, (-2.0, 2.0))
+        self.assertEqual(y_limits, (0.0, 1.0))
 
 
 class TestOverlayGrid(unittest.TestCase):
@@ -510,10 +486,7 @@ class TestRGBImage(unittest.TestCase):
         self,
     ):
         rgb_array = _make_marked_rgb_image().stack_channels_last()
-        self.assertEqual(
-            rgb_array.shape,
-            (4, 3, 3),
-        )
+        self.assertEqual(rgb_array.shape, (4, 3, 3))
         numpy.testing.assert_array_equal(rgb_array[3, 0], (1.0, 0.0, 0.0))
         numpy.testing.assert_array_equal(rgb_array[0, 2], (0.0, 1.0, 0.0))
 
@@ -567,10 +540,7 @@ class TestPlot2DRgbImage(unittest.TestCase):
             array_axes=_make_array_axes(data_format="xy"),
         )
         drawn_array = numpy.asarray(panel.images[0].get_array())
-        self.assertEqual(
-            drawn_array.shape,
-            (3, 4, 3),
-        )
+        self.assertEqual(drawn_array.shape, (3, 4, 3))
         numpy.testing.assert_array_equal(drawn_array[0, 3], (1.0, 0.0, 0.0))
         numpy.testing.assert_array_equal(drawn_array[2, 0], (0.0, 1.0, 0.0))
 
@@ -598,18 +568,9 @@ class TestPlot2DRgbImage(unittest.TestCase):
             rgb_image=_make_marked_rgb_image(),
             array_axes=_make_array_axes(data_format="xy"),
         )
-        self.assertEqual(
-            tuple(panel.images[0].get_extent()),
-            (0.0, 1.0, -2.0, 2.0),
-        )
-        self.assertEqual(
-            panel.get_xlim(),
-            (0.0, 1.0),
-        )
-        self.assertEqual(
-            panel.get_ylim(),
-            (-2.0, 2.0),
-        )
+        self.assertEqual(tuple(panel.images[0].get_extent()), (0.0, 1.0, -2.0, 2.0))
+        self.assertEqual(panel.get_xlim(), (0.0, 1.0))
+        self.assertEqual(panel.get_ylim(), (-2.0, 2.0))
 
     def test_rejects_a_bare_array(
         self,

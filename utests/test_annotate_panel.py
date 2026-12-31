@@ -59,10 +59,7 @@ class TestAddCustomLegend(unittest.TestCase):
         )
         self.assertIsInstance(legend, mpl_legend.Legend)
         self.assertIn(legend, panel.artists)
-        self.assertEqual(
-            [_text.get_text() for _text in legend.get_texts()],
-            ["marker", "text alone"],
-        )
+        self.assertEqual([_text.get_text() for _text in legend.get_texts()], ["marker", "text alone"])
 
     def test_open_markers_are_hollow_and_edged_in_their_colour(
         self,
@@ -179,18 +176,9 @@ class TestComputeEdgeFadeAlphas(unittest.TestCase):
             alpha=0.5,
         )
         ## the edge row samples half a pixel in, a tenth of the way up the 5 pixel ramp
-        self.assertAlmostEqual(
-            float(alphas[0, 30]),
-            0.5 * 0.5 / 5.0,
-        )
-        self.assertLess(
-            float(alphas[0, 0]),
-            float(alphas[0, 30]),
-        )
-        self.assertAlmostEqual(
-            float(alphas[10, 30]),
-            0.5,
-        )
+        self.assertAlmostEqual(float(alphas[0, 30]), 0.5 * 0.5 / 5.0)
+        self.assertLess(float(alphas[0, 0]), float(alphas[0, 30]))
+        self.assertAlmostEqual(float(alphas[10, 30]), 0.5)
 
     def test_edge_fade_is_the_same_in_pixels_for_any_box_size(
         self,
@@ -209,10 +197,7 @@ class TestComputeEdgeFadeAlphas(unittest.TestCase):
         )
         small_ramp = small_alphas[:6, 20]
         large_ramp = large_alphas[:6, 20]
-        numpy.testing.assert_allclose(
-            small_ramp,
-            large_ramp,
-        )
+        numpy.testing.assert_allclose(small_ramp, large_ramp)
 
 
 class TestAddText_FadedBox(unittest.TestCase):
@@ -243,34 +228,19 @@ class TestAddText_FadedBox(unittest.TestCase):
         _, panel = manage_figure.create_figure()
         self._add_faded_text(panel)
         faded_boxes = [_artist for _artist in panel.artists if isinstance(_artist, mpl_image.BboxImage)]
-        self.assertEqual(
-            len(faded_boxes),
-            1,
-        )
-        self.assertLess(
-            faded_boxes[0].get_zorder(),
-            panel.texts[0].get_zorder(),
-        )
+        self.assertEqual(len(faded_boxes), 1)
+        self.assertLess(faded_boxes[0].get_zorder(), panel.texts[0].get_zorder())
 
     def test_axis_limits_still_follow_the_data(
         self,
     ):
         _, panel = manage_figure.create_figure()
         self._add_faded_text(panel)
-        panel.plot(
-            [0.0, 10.0],
-            [0.0, 50.0],
-        )
+        panel.plot([0.0, 10.0], [0.0, 50.0])
         _, x_max = panel.get_xlim()
         _, y_max = panel.get_ylim()
-        self.assertGreaterEqual(
-            x_max,
-            10.0,
-        )
-        self.assertGreaterEqual(
-            y_max,
-            50.0,
-        )
+        self.assertGreaterEqual(x_max, 10.0)
+        self.assertGreaterEqual(y_max, 50.0)
 
     def test_box_covers_its_text_after_the_figure_is_refitted(
         self,
@@ -288,22 +258,10 @@ class TestAddText_FadedBox(unittest.TestCase):
         faded_box = [_artist for _artist in panel.artists if isinstance(_artist, mpl_image.BboxImage)][0]
         box_extent = faded_box.get_window_extent(renderer)
         text_extent = panel.texts[0].get_window_extent(renderer)
-        self.assertLessEqual(
-            box_extent.x0,
-            text_extent.x0,
-        )
-        self.assertLessEqual(
-            box_extent.y0,
-            text_extent.y0,
-        )
-        self.assertGreaterEqual(
-            box_extent.x1,
-            text_extent.x1,
-        )
-        self.assertGreaterEqual(
-            box_extent.y1,
-            text_extent.y1,
-        )
+        self.assertLessEqual(box_extent.x0, text_extent.x0)
+        self.assertLessEqual(box_extent.y0, text_extent.y0)
+        self.assertGreaterEqual(box_extent.x1, text_extent.x1)
+        self.assertGreaterEqual(box_extent.y1, text_extent.y1)
 
     def test_figure_with_a_faded_box_saves(
         self,
@@ -346,10 +304,7 @@ class TestAddText_FadedBox(unittest.TestCase):
             box_alpha=0.5,
         )
         self.assertIsNotNone(panel.texts[0].get_bbox_patch())
-        self.assertEqual(
-            len(panel.artists),
-            0,
-        )
+        self.assertEqual(len(panel.artists), 0)
 
 
 class TestAddBox(unittest.TestCase):
@@ -389,15 +344,9 @@ class TestAddBox(unittest.TestCase):
             bounds_fraction=(0.1, 0.1, 0.5, 0.3),
             edge_fade_em=0.5,
         )
-        panel.plot(
-            [0.0, 10.0],
-            [0.0, 50.0],
-        )
+        panel.plot([0.0, 10.0], [0.0, 50.0])
         _, y_max = panel.get_ylim()
-        self.assertGreaterEqual(
-            y_max,
-            50.0,
-        )
+        self.assertGreaterEqual(y_max, 50.0)
 
     def test_zorder_sets_where_the_box_is_drawn(
         self,
@@ -413,14 +362,8 @@ class TestAddBox(unittest.TestCase):
             bounds_fraction=(0.1, 0.1, 0.5, 0.3),
             zorder=0.5,
         )
-        self.assertEqual(
-            default_box.get_zorder(),
-            2.9,
-        )
-        self.assertEqual(
-            background_box.get_zorder(),
-            0.5,
-        )
+        self.assertEqual(default_box.get_zorder(), 2.9)
+        self.assertEqual(background_box.get_zorder(), 0.5)
 
     def test_nonpositive_size_raises(
         self,
@@ -455,11 +398,7 @@ class TestAddBoxAround(unittest.TestCase):
         self,
     ):
         _, panel = manage_figure.create_figure()
-        text = panel.text(
-            0.5,
-            0.5,
-            "some label",
-        )
+        text = panel.text(0.5, 0.5, "some label")
         box = annotate_panel.add_box_around(
             panel=panel,
             artist=text,
@@ -467,20 +406,13 @@ class TestAddBoxAround(unittest.TestCase):
         if not isinstance(box, mpl_patches.FancyBboxPatch):
             self.fail(f"expected an outlined patch; got {type(box).__name__}")
         foreground_color = style_figure.get_figure_params().theme_params.foreground_color
-        self.assertEqual(
-            mpl_colors.to_rgb(box.get_edgecolor()),
-            mpl_colors.to_rgb(foreground_color),
-        )
+        self.assertEqual(mpl_colors.to_rgb(box.get_edgecolor()), mpl_colors.to_rgb(foreground_color))
 
     def test_positive_fade_draws_a_faded_image(
         self,
     ):
         _, panel = manage_figure.create_figure()
-        text = panel.text(
-            0.5,
-            0.5,
-            "some label",
-        )
+        text = panel.text(0.5, 0.5, "some label")
         box = annotate_panel.add_box_around(
             panel=panel,
             artist=text,
@@ -494,12 +426,7 @@ class TestAddBoxAround(unittest.TestCase):
         for edge_fade_em in (0.0, 0.5):
             with self.subTest(edge_fade_em=edge_fade_em):
                 figure, panel = manage_figure.create_figure()
-                text = panel.text(
-                    0.5,
-                    0.5,
-                    "some label",
-                    transform=panel.transAxes,
-                )
+                text = panel.text(0.5, 0.5, "some label", transform=panel.transAxes)
                 box = annotate_panel.add_box_around(
                     panel=panel,
                     artist=text,
@@ -521,12 +448,7 @@ class TestAddBoxAround(unittest.TestCase):
         for edge_fade_em in (0.0, 0.5):
             with self.subTest(edge_fade_em=edge_fade_em):
                 figure, panel = manage_figure.create_figure()
-                text = panel.text(
-                    0.2,
-                    0.2,
-                    "some label",
-                    transform=panel.transAxes,
-                )
+                text = panel.text(0.2, 0.2, "some label", transform=panel.transAxes)
                 box = annotate_panel.add_box_around(
                     panel=panel,
                     artist=text,
@@ -544,11 +466,7 @@ class TestAddBoxAround(unittest.TestCase):
         self,
     ):
         _, panel = manage_figure.create_figure()
-        text = panel.text(
-            0.5,
-            0.5,
-            "some label",
-        )
+        text = panel.text(0.5, 0.5, "some label")
         with self.assertRaises(ValueError):
             annotate_panel.add_box_around(
                 panel=panel,

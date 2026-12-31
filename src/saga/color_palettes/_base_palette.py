@@ -187,10 +187,7 @@ class ColorPalette(ABC):
         self,
         palette_bounds: bounds_types.IncreasingBounds,
     ) -> "ColorPalette":
-        return dataclasses.replace(
-            self,
-            palette_bounds=palette_bounds,
-        )
+        return dataclasses.replace(self, palette_bounds=palette_bounds)
 
     def get_color(
         self,

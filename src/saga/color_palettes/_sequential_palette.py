@@ -111,10 +111,7 @@ class SequentialPalette(ColorPalette):
         self,
         value_bounds: bounds_types.IncreasingBounds,
     ) -> "SequentialPalette":
-        return dataclasses.replace(
-            self,
-            value_bounds=value_bounds,
-        )
+        return dataclasses.replace(self, value_bounds=value_bounds)
 
 
 ## } MODULE

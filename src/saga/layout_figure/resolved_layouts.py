@@ -151,18 +151,8 @@ def _count_panel_rows_and_cols(
         mpl_subplotspec = panel.get_subplotspec()
         if mpl_subplotspec is None:
             continue
-        rows.update(
-            range(
-                mpl_subplotspec.rowspan.start,
-                mpl_subplotspec.rowspan.stop,
-            ),
-        )
-        cols.update(
-            range(
-                mpl_subplotspec.colspan.start,
-                mpl_subplotspec.colspan.stop,
-            ),
-        )
+        rows.update(range(mpl_subplotspec.rowspan.start, mpl_subplotspec.rowspan.stop))
+        cols.update(range(mpl_subplotspec.colspan.start, mpl_subplotspec.colspan.stop))
     return (
         max(len(rows), 1),
         max(len(cols), 1),

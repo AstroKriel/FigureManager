@@ -84,7 +84,6 @@ def main() -> None:
         figure=light_figure,
         figure_path=LIGHT_FIGURE_PATH,
     )
-
     ## without `figure_params` here, `create_figure` falls back to whatever style is
     ## still active, silently rendering this figure in the light style set above
     dark_figure, dark_panel = manage_figure.create_figure(

@@ -90,11 +90,7 @@ def generate_vortex() -> tuple[NDArray[Any], NDArray[Any], NDArray[Any]]:
 
     Every array is indexed [rows, cols], which is what the plot functions call "ij".
     """
-    axis_values = numpy.linspace(
-        DOMAIN_BOUNDS.lower,
-        DOMAIN_BOUNDS.upper,
-        NUM_CELLS,
-    )
+    axis_values = numpy.linspace(DOMAIN_BOUNDS.lower, DOMAIN_BOUNDS.upper, NUM_CELLS)
     grid_x, grid_y = numpy.meshgrid(axis_values, axis_values, indexing="xy")
     velocity_x = numpy.sin(numpy.pi * grid_x) * numpy.cos(numpy.pi * grid_y)
     velocity_y = -numpy.cos(numpy.pi * grid_x) * numpy.sin(numpy.pi * grid_y)
@@ -201,12 +197,7 @@ def main() -> None:
         "streamlines",
         "contours",
     )
-    for panel_index, (panel, panel_label) in enumerate(
-        zip(
-            panel_row,
-            panel_labels,
-        ),
-    ):
+    for panel_index, (panel, panel_label) in enumerate(zip(panel_row, panel_labels)):
         annotate_panel.add_text(
             panel=panel,
             x_pos_fraction=0.5,
