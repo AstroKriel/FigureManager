@@ -215,7 +215,7 @@ def add_box(
             "bounds_fraction[2]",
             "bounds_fraction[3]",
         ),
-            bounds_fraction[2:],
+        bounds_fraction[2:],
     ):
         validate_types.ensure_finite_float(
             param=param_value,
@@ -379,14 +379,16 @@ def add_faded_text_box(
     text_extent = text.get_window_extent(renderer=renderer)
     padding_px = padding_pt * figure.dpi / 72.0
     anchor_px = panel.transAxes.transform(text.get_position())
-    lower_corner_inches = (numpy.array([text_extent.x0, text_extent.y0]) - padding_px - anchor_px) / figure.dpi
-    upper_corner_inches = (numpy.array([text_extent.x1, text_extent.y1]) + padding_px - anchor_px) / figure.dpi
-    box_bounds = mpl_transforms.Bbox(
-        [
-            lower_corner_inches,
-            upper_corner_inches,
-        ],
-    )
+    lower_corner_inches = (
+        numpy.array([text_extent.x0, text_extent.y0]) - padding_px - anchor_px
+    ) / figure.dpi
+    upper_corner_inches = (
+        numpy.array([text_extent.x1, text_extent.y1]) + padding_px - anchor_px
+    ) / figure.dpi
+    box_bounds = mpl_transforms.Bbox([
+        lower_corner_inches,
+        upper_corner_inches,
+    ])
     ## `transAxes` maps panel fractions to pixels affinely, which is what the translation needs
     axes_transform = typing.cast(mpl_transforms.Affine2DBase, panel.transAxes)
     anchor_translation = mpl_transforms.ScaledTranslation(

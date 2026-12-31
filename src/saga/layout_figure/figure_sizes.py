@@ -35,8 +35,8 @@ class BoxShape:
         self,
     ) -> None:
         for param_name in (
-                "width_cm",
-                "height_cm",
+            "width_cm",
+            "height_cm",
         ):
             validate_types.ensure_finite_scalar(
                 param=getattr(self, param_name),
@@ -102,10 +102,10 @@ class FigureMargins:
         self,
     ) -> None:
         for param_name in (
-                "left_pt",
-                "right_pt",
-                "bottom_pt",
-                "top_pt",
+            "left_pt",
+            "right_pt",
+            "bottom_pt",
+            "top_pt",
         ):
             validate_types.ensure_finite_scalar(
                 param=getattr(self, param_name),
@@ -123,7 +123,6 @@ INITIAL_FIGURE_MARGINS: FigureMargins = FigureMargins(
     bottom_pt=0.0,
     top_pt=0.0,
 )
-
 
 ##
 ## === MARGINS AND GAPS

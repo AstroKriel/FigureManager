@@ -124,7 +124,9 @@ def _solve_figure_height(
     panel_rows_height_pt = panel_height_pt * resolved_layout.num_panel_rows
     ## a bar above or below is as long as the panels are wide, so its thickness scales with
     ## the panel width that was just solved for, not with the panel height it eats into
-    colorbar_overflow_vertical_pt = colorbar_overflow_vertical.evaluate_at_panel_width(panel_width_pt=panel_width_pt)
+    colorbar_overflow_vertical_pt = colorbar_overflow_vertical.evaluate_at_panel_width(
+        panel_width_pt=panel_width_pt,
+    )
     return (
         padding.bottom_pt + padding.top_pt + side_overflow.bottom_pt + side_overflow.top_pt + row_gaps_pt +
         panel_rows_height_pt + colorbar_overflow_vertical_pt
@@ -156,8 +158,12 @@ def _compute_figure_margins(
         side=box_positions.Positions.Side.Top,
     )
     colorbar_overflow_left_pt = colorbar_overflow_left.evaluate_at_panel_width(panel_width_pt=panel_width_pt)
-    colorbar_overflow_right_pt = colorbar_overflow_right.evaluate_at_panel_width(panel_width_pt=panel_width_pt)
-    colorbar_overflow_bottom_pt = colorbar_overflow_bottom.evaluate_at_panel_width(panel_width_pt=panel_width_pt)
+    colorbar_overflow_right_pt = colorbar_overflow_right.evaluate_at_panel_width(
+        panel_width_pt=panel_width_pt,
+    )
+    colorbar_overflow_bottom_pt = colorbar_overflow_bottom.evaluate_at_panel_width(
+        panel_width_pt=panel_width_pt,
+    )
     colorbar_overflow_top_pt = colorbar_overflow_top.evaluate_at_panel_width(panel_width_pt=panel_width_pt)
     return figure_sizes.FigureMargins(
         left_pt=padding.left_pt + side_overflow.left_pt + colorbar_overflow_left_pt,

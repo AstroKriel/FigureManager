@@ -1,5 +1,4 @@
 ## { SCRIPT
-
 """
 Draws a vortex three ways, as arrows, streamlines, and contours over its vorticity, with one colorbar across the row.
 
@@ -202,10 +201,12 @@ def main() -> None:
         "streamlines",
         "contours",
     )
-    for panel_index, (panel, panel_label) in enumerate(zip(
+    for panel_index, (panel, panel_label) in enumerate(
+        zip(
             panel_row,
             panel_labels,
-    ), ):
+        ),
+    ):
         annotate_panel.add_text(
             panel=panel,
             x_pos_fraction=0.5,

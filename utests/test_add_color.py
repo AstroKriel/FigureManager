@@ -70,8 +70,7 @@ def get_box_artists(
 ) -> list[mpl_image.BboxImage | mpl_patches.FancyBboxPatch]:
     """Return the background boxes drawn on `panel`, faded or outlined."""
     return [
-        _artist
-        for _artist in panel.get_children()
+        _artist for _artist in panel.get_children()
         if isinstance(_artist, (mpl_image.BboxImage, mpl_patches.FancyBboxPatch))
     ]
 
@@ -190,7 +189,7 @@ class TestAddInsetColorbar(unittest.TestCase):
         self,
     ):
         panel, colorbar = make_panel_with_inset_colorbar(
-            colorbar_corner=box_positions.Positions.Corner.TopLeft
+            colorbar_corner=box_positions.Positions.Corner.TopLeft,
         )
         x_min, y_min, x_max, y_max = get_bar_bounds_in_panel(
             panel=panel,
@@ -205,7 +204,7 @@ class TestAddInsetColorbar(unittest.TestCase):
         self,
     ):
         panel, colorbar = make_panel_with_inset_colorbar(
-            colorbar_corner=box_positions.Positions.Corner.BottomRight
+            colorbar_corner=box_positions.Positions.Corner.BottomRight,
         )
         x_min, y_min, x_max, y_max = get_bar_bounds_in_panel(
             panel=panel,
@@ -220,10 +219,10 @@ class TestAddInsetColorbar(unittest.TestCase):
         self,
     ):
         _, top_colorbar = make_panel_with_inset_colorbar(
-            colorbar_corner=box_positions.Positions.Corner.TopLeft
+            colorbar_corner=box_positions.Positions.Corner.TopLeft,
         )
         _, bottom_colorbar = make_panel_with_inset_colorbar(
-            colorbar_corner=box_positions.Positions.Corner.BottomLeft
+            colorbar_corner=box_positions.Positions.Corner.BottomLeft,
         )
         self.assertEqual(top_colorbar.ax.xaxis.get_label_position(), "bottom")
         self.assertEqual(top_colorbar.ax.xaxis.get_ticks_position(), "bottom")
@@ -234,7 +233,7 @@ class TestAddInsetColorbar(unittest.TestCase):
         self,
     ):
         panel, colorbar = make_panel_with_inset_colorbar(
-            colorbar_corner=box_positions.Positions.Corner.TopRight
+            colorbar_corner=box_positions.Positions.Corner.TopRight,
         )
         figure = manage_figure.get_figure(panels=[panel])
         with tempfile.TemporaryDirectory() as temp_dir:

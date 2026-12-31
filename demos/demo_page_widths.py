@@ -1,5 +1,4 @@
 ## { SCRIPT
-
 """
 Draws a figure for the full width of a page and one for half of it, with text of the same size in both.
 

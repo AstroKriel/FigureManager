@@ -10,7 +10,11 @@ from matplotlib import transforms as mpl_transforms
 
 ## local
 from saga import box_positions, style_figure
-from saga.layout_figure import figure_sizes, measure_overflow, resolved_layouts
+from saga.layout_figure import (
+    figure_sizes,
+    measure_overflow,
+    resolved_layouts,
+)
 
 ##
 ## === PLACING SHARED LABELS
@@ -30,7 +34,10 @@ def place_shared_labels(
     figure_height_pt = figure_size.height_pt
     pt_per_pixel = style_figure.PT_PER_INCH / figure.dpi
     for shared_label_placement in resolved_layout.shared_labels:
-        is_horizontal = shared_label_placement.side in (box_positions.Positions.Side.Left, box_positions.Positions.Side.Right)
+        is_horizontal = shared_label_placement.side in (
+            box_positions.Positions.Side.Left,
+            box_positions.Positions.Side.Right,
+        )
         panel_pixel_bounding_box = measure_overflow.compute_panel_pixel_bounding_box(
             panels=shared_label_placement.panels,
             renderer=renderer,
@@ -45,7 +52,10 @@ def place_shared_labels(
         text_thickness_pt = pt_per_pixel * text_pixel_thickness
         panel_overflow_pt = panel_overflow.value_for_side(side=shared_label_placement.side)
         offset_pt = panel_overflow_pt + shared_label_placement.gap_pt + 0.5 * text_thickness_pt
-        if shared_label_placement.side in (box_positions.Positions.Side.Left, box_positions.Positions.Side.Bottom):
+        if shared_label_placement.side in (
+            box_positions.Positions.Side.Left,
+            box_positions.Positions.Side.Bottom,
+        ):
             offset_sign = -1.0
         else:
             offset_sign = 1.0
@@ -58,9 +68,7 @@ def place_shared_labels(
         elif shared_label_placement.side is box_positions.Positions.Side.Top:
             edge_pt = panel_bounding_box_pt.y1
         else:
-            raise ValueError(
-                f"unexpected side: {shared_label_placement.side!r}.",
-            )
+            raise ValueError(f"unexpected side: {shared_label_placement.side!r}.")
         if is_horizontal:
             x_position = (edge_pt + offset_sign * offset_pt) / figure_width_pt
             y_position = 0.5 * (panel_bounding_box_pt.y0 + panel_bounding_box_pt.y1) / figure_height_pt

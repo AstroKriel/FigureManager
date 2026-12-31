@@ -207,18 +207,14 @@ def _apply_axis_limits(
     panel: manage_figure.Panel,
     array_axes: ArrayAxes,
 ) -> None:
-    panel.set_xlim(
-        (
-            array_axes.x_bounds.lower,
-            array_axes.x_bounds.upper,
-        ),
-    )
-    panel.set_ylim(
-        (
-            array_axes.y_bounds.lower,
-            array_axes.y_bounds.upper,
-        ),
-    )
+    panel.set_xlim((
+        array_axes.x_bounds.lower,
+        array_axes.x_bounds.upper,
+    ))
+    panel.set_ylim((
+        array_axes.y_bounds.lower,
+        array_axes.y_bounds.upper,
+    ))
 
 
 def _compute_colorbar_value_bounds(
@@ -240,7 +236,8 @@ def _compute_colorbar_value_bounds(
             valid_types=bounds_types.IncreasingBounds,
             param_name="colorbar_bounds",
         )
-        in_bounds_mask = finite_mask & (array_2d >= colorbar_bounds.lower) & (array_2d <= colorbar_bounds.upper)
+        in_bounds_mask = finite_mask & (array_2d
+                                        >= colorbar_bounds.lower) & (array_2d <= colorbar_bounds.upper)
         if not numpy.any(in_bounds_mask):
             raise ValueError(f"`colorbar_bounds` does not overlap with data; got `{colorbar_bounds}`.")
         return colorbar_bounds
@@ -248,16 +245,8 @@ def _compute_colorbar_value_bounds(
         ## infer bounds from data, with a small pad to avoid degenerate colormaps
         if not numpy.any(finite_mask):
             raise ValueError("array contains no finite values; cannot infer colorbar bounds.")
-        min_value = float(
-            numpy.min(
-                array_2d[finite_mask],
-            ),
-        )
-        max_value = float(
-            numpy.max(
-                array_2d[finite_mask],
-            ),
-        )
+        min_value = float(numpy.min(array_2d[finite_mask]))
+        max_value = float(numpy.max(array_2d[finite_mask]))
         if min_value == max_value:
             if min_value == 0.0:
                 pad_value = 1e-12
@@ -701,7 +690,9 @@ def _ensure_binned_densities(
             f" got {bin_edges.size} edges and {densities.size} densities.",
         )
     if not numpy.any(densities > 0):
-        raise ValueError("`densities` must be positive in at least one bin; the log10 of zero cannot be drawn.")
+        raise ValueError(
+            "`densities` must be positive in at least one bin; the log10 of zero cannot be drawn.",
+        )
 
 
 def plot_pdf(

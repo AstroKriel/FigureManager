@@ -514,9 +514,7 @@ def add_inset_colorbar(
         allow_zero=False,
     )
     if colorbar_length_fraction > 1.0:
-        raise ValueError(
-            f"`colorbar_length_fraction` must be at most 1; got {colorbar_length_fraction}.",
-        )
+        raise ValueError(f"`colorbar_length_fraction` must be at most 1; got {colorbar_length_fraction}.")
     validate_types.ensure_finite_float(
         param=colorbar_aspect_ratio,
         param_name="colorbar_aspect_ratio",

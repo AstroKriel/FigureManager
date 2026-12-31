@@ -413,7 +413,7 @@ def add_inset_panel(
             "bounds_fraction[2]",
             "bounds_fraction[3]",
         ),
-            bounds_fraction[2:],
+        bounds_fraction[2:],
     ):
         validate_types.ensure_finite_float(
             param=param_value,

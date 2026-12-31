@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+
 from pathlib import Path
 
 ## third-party
@@ -37,7 +38,8 @@ def _run_in_new_process(
     """Run `code` with no display in reach, and return what it printed; `backend_name` is the user's own choice."""
     env_vars = {
         name: value
-        for name, value in os.environ.items() if name not in ("DISPLAY", "WAYLAND_DISPLAY", "MPLBACKEND")
+        for name, value in os.environ.items()
+        if name not in ("DISPLAY", "WAYLAND_DISPLAY", "MPLBACKEND")
     }
     if backend_name is not None:
         env_vars["MPLBACKEND"] = backend_name

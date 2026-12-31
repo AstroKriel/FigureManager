@@ -37,10 +37,10 @@ class FigurePadding:
         self,
     ) -> None:
         for param_name in (
-                "left_pt",
-                "right_pt",
-                "bottom_pt",
-                "top_pt",
+            "left_pt",
+            "right_pt",
+            "bottom_pt",
+            "top_pt",
         ):
             validate_types.ensure_finite_scalar(
                 param=getattr(self, param_name),
@@ -120,8 +120,8 @@ class PanelGaps:
         self,
     ) -> None:
         for param_name in (
-                "row_pt",
-                "col_pt",
+            "row_pt",
+            "col_pt",
         ):
             validate_types.ensure_finite_scalar(
                 param=getattr(self, param_name),
