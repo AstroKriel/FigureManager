@@ -10,7 +10,11 @@ from matplotlib import transforms as mpl_transforms
 
 ## local
 from saga import box_positions, style_figure
-from saga.layout_figure import figure_sizes, measure_overflow, resolved_layouts
+from saga.layout_figure import (
+    figure_sizes,
+    measure_overflow,
+    resolved_layouts,
+)
 
 ##
 ## === PLACING SHARED LABELS

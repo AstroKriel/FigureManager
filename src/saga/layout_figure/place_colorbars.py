@@ -15,7 +15,11 @@ from heimdall import validate_types
 
 ## local
 from saga import box_positions
-from saga.layout_figure import figure_sizes, panel_types, resolved_layouts
+from saga.layout_figure import (
+    figure_sizes,
+    panel_types,
+    resolved_layouts,
+)
 
 ##
 ## === DATA TYPES
