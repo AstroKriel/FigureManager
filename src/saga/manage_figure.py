@@ -17,12 +17,13 @@ from matplotlib import pyplot as mpl_plot
 
 ## personal (remote)
 from heimdall import validate_types
-from huginn import manage_log, manage_shell
+from huginn import manage_log
 
 ## local
 from saga import (
     box_positions,
     layout_figure,
+    manage_video,
     style_figure,
 )
 
@@ -43,6 +44,9 @@ compute_colorbar_thickness_fraction = layout_figure.compute_colorbar_thickness_f
 compute_neighbour_panel_fractional_bounds = layout_figure.compute_neighbour_panel_fractional_bounds
 register_colorbar = layout_figure.register_colorbar
 register_shared_label = layout_figure.register_shared_label
+
+## frames are figures, so the script that saves them can also join them from this module
+animate_frames_to_video = manage_video.animate_frames_to_video
 
 ##
 ## === INTERNAL HELPERS
@@ -499,53 +503,6 @@ def save_and_close_figure(
             )
     finally:
         mpl_plot.close(figure)
-
-
-def animate_frames_to_video(
-    *,
-    frames_dir: str | pathlib.Path,
-    video_path: str | pathlib.Path,
-    pattern: str = "frame_*.png",
-    frames_per_second: int = 30,
-    timeout_seconds: int = 60,
-) -> None:
-    """
-    Combine the frames in `frames_dir` matching `pattern` into a video at `video_path`.
-
-    Requires `ffmpeg` on the system path. Creates the parent directory of `video_path` if
-    needed.
-    """
-    frames_dir = pathlib.Path(frames_dir)
-    video_path = pathlib.Path(video_path)
-    video_path.parent.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-    cmd_parts: list[manage_shell.CmdPart] = [
-        "ffmpeg",
-        "-hide_banner",  # less stdout
-        ("-loglevel", "error"),  # only errors
-        "-y",  # overwrite output
-        ("-framerate", str(frames_per_second)),  # input rate (put before -i)
-        ("-pattern_type", "glob"),  # enable glob input (put before -i)
-        ("-i", pattern),  # input pattern (e.g., frame_*.png)
-        ("-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2"),  # enforce even dims
-        ("-c:v", "mpeg4"),  # codec
-        ("-q:v", "3"),  # quality
-        ("-pix_fmt", "yuv420p"),  # broad compatibility
-        ("-r", str(frames_per_second)),  # output rate
-        str(video_path),
-    ]
-    manage_shell.run_cmd_and_show_output(
-        cmd_parts=cmd_parts,
-        working_directory=frames_dir,
-        timeout_seconds=timeout_seconds,
-    )
-    manage_log.log_outcome(
-        "Saved video.",
-        status=manage_log.OutcomeStatus.SUCCESS,
-        items={"file": str(video_path)},
-    )
 
 
 ## } MODULE

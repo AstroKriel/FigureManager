@@ -55,6 +55,7 @@ reportImplicitStringConcatenation = "none"  # valid style for long error message
 reportImportCycles = "none"  # each package `__init__.py` re-exports the modules that it is built from
 reportPrivateUsage = "none"  # tests check private helpers directly
 reportUnannotatedClassAttribute = "none"  # the Enum groups in `box_positions` are plain class attributes
+reportUninitializedInstanceVariable = "none"  # unit tests set their variables in `setUp`
 reportUnknownArgumentType = "none"  # cascade from the partly untyped matplotlib stubs
 reportUnknownMemberType = "none"  # cascade from the partly untyped matplotlib stubs
 reportUnknownVariableType = "none"  # cascade from the partly untyped matplotlib stubs

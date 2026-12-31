@@ -36,7 +36,7 @@ dependencies = ["saga"]
 saga = { git = "https://github.com/AstroKriel/FigureManager.git", rev = "<commit-hash>" }
 ```
 
-LaTeX sets the text when it is installed; otherwise matplotlib does. Joining frames into a video needs `ffmpeg`.
+LaTeX sets the text when it is installed; otherwise matplotlib does. Videos and GIFs need `ffmpeg`.
 
 ---
 
@@ -94,6 +94,26 @@ manage_figure.save_and_close_figure(
     figure_path="array.png",
 )
 ```
+
+### Joining frames into a video
+
+```python
+from saga import manage_video
+
+manage_video.animate_frames_to_video(
+    frames_dir="frames",
+    video_path="video.mp4",
+    pattern="*.png",
+)
+manage_video.convert_video(
+    input_path="video.mp4",
+    output_path="video.gif",
+)
+```
+
+A path that ends in `.mp4` gives a video, and one that ends in `.gif` gives a GIF. `manage_video` also resizes and compresses both, and saves their frames as images.
+
+> **Note:** videos are H.264, which browsers play. Where `ffmpeg` was built without it, they are MPEG-4 instead, with a warning; most browsers do not play those.
 
 ### Running every demo
 
