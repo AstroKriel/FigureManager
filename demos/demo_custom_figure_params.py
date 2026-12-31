@@ -37,9 +37,7 @@ LIGHT_FIGURE_PARAMS = style_figure.FigureParams(
     frame_params=style_figure.FrameParams(),
     legend_params=style_figure.LegendParams(),
     save_params=style_figure.SaveParams(),
-    figure_layout=style_figure.FigureLayout(
-        figure_width=style_figure.FigureWidth(width_fraction=0.75),
-    ),
+    figure_layout=style_figure.FigureLayout(figure_width=style_figure.FigureWidth(width_fraction=0.75)),
     colorbar_layout=style_figure.ColorbarLayout(),
 )
 
@@ -51,9 +49,7 @@ DARK_FIGURE_PARAMS = style_figure.FigureParams(
     frame_params=style_figure.FrameParams(),
     legend_params=style_figure.LegendParams(),
     save_params=style_figure.SaveParams(),
-    figure_layout=style_figure.FigureLayout(
-        figure_width=style_figure.FigureWidth(width_fraction=1.0),
-    ),
+    figure_layout=style_figure.FigureLayout(figure_width=style_figure.FigureWidth(width_fraction=1.0)),
     colorbar_layout=style_figure.ColorbarLayout(),
 )
 

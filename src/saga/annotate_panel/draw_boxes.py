@@ -111,9 +111,7 @@ class _FadedBox(mpl_image.BboxImage):
         window_extent = self.get_window_extent(renderer)
         width_px = max(int(numpy.ceil(window_extent.width)), 1)
         height_px = max(int(numpy.ceil(window_extent.height)), 1)
-        edge_fade_px = float(
-            renderer.points_to_pixels(self._edge_fade_pt),  # pyright: ignore[reportArgumentType]
-        )
+        edge_fade_px = float(renderer.points_to_pixels(self._edge_fade_pt))  # pyright: ignore[reportArgumentType]
         edge_fade_alphas = _compute_edge_fade_alphas(
             width_px=width_px,
             height_px=height_px,
@@ -163,9 +161,7 @@ class _OutlinedBox(mpl_patches.FancyBboxPatch):
         renderer: mpl_RendererBase,
     ) -> None:
         box_extent = self._measure_extent(renderer)
-        corner_radius_px = float(
-            renderer.points_to_pixels(self._corner_radius_pt),  # pyright: ignore[reportArgumentType]
-        )
+        corner_radius_px = float(renderer.points_to_pixels(self._corner_radius_pt))  # pyright: ignore[reportArgumentType]
         self.set_bounds(
             box_extent.x0,
             box_extent.y0,
@@ -219,7 +215,7 @@ def add_box(
             "bounds_fraction[2]",
             "bounds_fraction[3]",
         ),
-            bounds_fraction[2:],
+        bounds_fraction[2:],
     ):
         validate_types.ensure_finite_float(
             param=param_value,

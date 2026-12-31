@@ -124,10 +124,10 @@ class TextSizeParams:
                 " A ratio of one or less would step text up rather than down.",
             )
         for param_name in (
-                "axis_label_level",
-                "tick_label_level",
-                "annotation_level",
-                "legend_level",
+            "axis_label_level",
+            "tick_label_level",
+            "annotation_level",
+            "legend_level",
         ):
             validate_types.ensure_finite_scalar(
                 param=getattr(self, param_name),

@@ -53,8 +53,8 @@ def place_shared_labels(
         panel_overflow_pt = panel_overflow.value_for_side(side=shared_label_placement.side)
         offset_pt = panel_overflow_pt + shared_label_placement.gap_pt + 0.5 * text_thickness_pt
         if shared_label_placement.side in (
-                box_positions.Positions.Side.Left,
-                box_positions.Positions.Side.Bottom,
+            box_positions.Positions.Side.Left,
+            box_positions.Positions.Side.Bottom,
         ):
             offset_sign = -1.0
         else:
@@ -68,9 +68,7 @@ def place_shared_labels(
         elif shared_label_placement.side is box_positions.Positions.Side.Top:
             edge_pt = panel_bounding_box_pt.y1
         else:
-            raise ValueError(
-                f"unexpected side: {shared_label_placement.side!r}.",
-            )
+            raise ValueError(f"unexpected side: {shared_label_placement.side!r}.")
         if is_horizontal:
             x_position = (edge_pt + offset_sign * offset_pt) / figure_width_pt
             y_position = 0.5 * (panel_bounding_box_pt.y0 + panel_bounding_box_pt.y1) / figure_height_pt

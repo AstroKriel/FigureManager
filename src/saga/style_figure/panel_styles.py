@@ -45,9 +45,9 @@ class ArtistParams:
     ) -> None:
         ## a mark is turned off by giving it no width, so zero is allowed and only a negative is not
         for param_name in (
-                "line_width_pt",
-                "marker_size_pt",
-                "marker_edge_width_pt",
+            "line_width_pt",
+            "marker_size_pt",
+            "marker_edge_width_pt",
         ):
             validate_types.ensure_finite_scalar(
                 param=getattr(self, param_name),
@@ -104,11 +104,11 @@ class FrameParams:
     ) -> None:
         ## a frame with no ticks asks for a length of zero, so only a negative is refused
         for param_name in (
-                "line_width_pt",
-                "major_tick_length_pt",
-                "minor_tick_length_pt",
-                "tick_label_gap_pt",
-                "axis_label_gap_pt",
+            "line_width_pt",
+            "major_tick_length_pt",
+            "minor_tick_length_pt",
+            "tick_label_gap_pt",
+            "axis_label_gap_pt",
         ):
             validate_types.ensure_finite_scalar(
                 param=getattr(self, param_name),
@@ -185,11 +185,11 @@ class LegendParams:
     ) -> None:
         ## a legend packed hard against its anchor asks for gaps of zero, so only a negative is refused
         for param_name in (
-                "entry_row_gap_em",
-                "entry_col_gap_em",
-                "entry_text_gap_em",
-                "frame_margin_em",
-                "edge_gap_em",
+            "entry_row_gap_em",
+            "entry_col_gap_em",
+            "entry_text_gap_em",
+            "frame_margin_em",
+            "edge_gap_em",
         ):
             validate_types.ensure_finite_scalar(
                 param=getattr(self, param_name),

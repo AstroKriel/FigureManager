@@ -44,10 +44,10 @@ class SideOverflow:
         self,
     ) -> None:
         for param_name in (
-                "left_pt",
-                "right_pt",
-                "bottom_pt",
-                "top_pt",
+            "left_pt",
+            "right_pt",
+            "bottom_pt",
+            "top_pt",
         ):
             validate_types.ensure_finite_scalar(
                 param=getattr(self, param_name),
@@ -166,9 +166,7 @@ def _measure_rendered_colorbar_overflow(
         elif colorbar_placement.side is box_positions.Positions.Side.Top:
             top_pt = max(top_pt, overflow_pt)
         else:
-            raise ValueError(
-                f"unexpected side: {colorbar_placement.side!r}.",
-            )
+            raise ValueError(f"unexpected side: {colorbar_placement.side!r}.")
     return SideOverflow(
         left_pt=left_pt,
         right_pt=right_pt,
@@ -269,9 +267,7 @@ def measure_shared_label_overflow(
         elif shared_label_placement.side is box_positions.Positions.Side.Top:
             top_pt = max(top_pt, overflow_pt)
         else:
-            raise ValueError(
-                f"unexpected side: {shared_label_placement.side!r}.",
-            )
+            raise ValueError(f"unexpected side: {shared_label_placement.side!r}.")
     return SideOverflow(
         left_pt=left_pt,
         right_pt=right_pt,

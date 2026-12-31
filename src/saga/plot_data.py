@@ -245,16 +245,8 @@ def _compute_colorbar_value_bounds(
         ## infer bounds from data, with a small pad to avoid degenerate colormaps
         if not numpy.any(finite_mask):
             raise ValueError("array contains no finite values; cannot infer colorbar bounds.")
-        min_value = float(
-            numpy.min(
-                array_2d[finite_mask],
-            ),
-        )
-        max_value = float(
-            numpy.max(
-                array_2d[finite_mask],
-            ),
-        )
+        min_value = float(numpy.min(array_2d[finite_mask]))
+        max_value = float(numpy.max(array_2d[finite_mask]))
         if min_value == max_value:
             if min_value == 0.0:
                 pad_value = 1e-12
