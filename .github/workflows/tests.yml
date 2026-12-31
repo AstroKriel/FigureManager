@@ -19,6 +19,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2  # install uv; no floating major tags, so a full version
         with:
           python-version: ${{ matrix.python-version }}
+      - run: sudo apt-get update && sudo apt-get install --yes ffmpeg  # the video tests skip themselves without it
       - run: uv sync --locked  # install exactly what uv.lock lists; fails if the lock is out of date
       - run: uv run pytest
       - run: uv run basedpyright
