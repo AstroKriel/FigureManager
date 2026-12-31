@@ -1,5 +1,4 @@
 ## { SCRIPT
-
 """
 Draws a vortex three ways, as arrows, streamlines, and contours over its vorticity, with one colorbar across the row.
 

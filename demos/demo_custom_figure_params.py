@@ -1,5 +1,4 @@
 ## { SCRIPT
-
 """
 Draws one curve in two styles: small text on a light theme, and large text on a dark theme.
 

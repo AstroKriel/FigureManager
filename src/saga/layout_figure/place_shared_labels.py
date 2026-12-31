@@ -34,7 +34,10 @@ def place_shared_labels(
     figure_height_pt = figure_size.height_pt
     pt_per_pixel = style_figure.PT_PER_INCH / figure.dpi
     for shared_label_placement in resolved_layout.shared_labels:
-        is_horizontal = shared_label_placement.side in (box_positions.Positions.Side.Left, box_positions.Positions.Side.Right)
+        is_horizontal = shared_label_placement.side in (
+            box_positions.Positions.Side.Left,
+            box_positions.Positions.Side.Right,
+        )
         panel_pixel_bounding_box = measure_overflow.compute_panel_pixel_bounding_box(
             panels=shared_label_placement.panels,
             renderer=renderer,
@@ -49,7 +52,10 @@ def place_shared_labels(
         text_thickness_pt = pt_per_pixel * text_pixel_thickness
         panel_overflow_pt = panel_overflow.value_for_side(side=shared_label_placement.side)
         offset_pt = panel_overflow_pt + shared_label_placement.gap_pt + 0.5 * text_thickness_pt
-        if shared_label_placement.side in (box_positions.Positions.Side.Left, box_positions.Positions.Side.Bottom):
+        if shared_label_placement.side in (
+                box_positions.Positions.Side.Left,
+                box_positions.Positions.Side.Bottom,
+        ):
             offset_sign = -1.0
         else:
             offset_sign = 1.0

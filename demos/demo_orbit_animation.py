@@ -1,5 +1,4 @@
 ## { SCRIPT
-
 """
 Draws one orbit frame by frame, and joins the frames into a video; needs `ffmpeg`.
 

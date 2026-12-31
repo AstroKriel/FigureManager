@@ -145,7 +145,10 @@ def _measure_rendered_colorbar_overflow(
             panels=colorbar_placement.neighbouring_panels.panels,
             renderer=renderer,
         )
-        is_horizontal = colorbar_placement.side in (box_positions.Positions.Side.Left, box_positions.Positions.Side.Right)
+        is_horizontal = colorbar_placement.side in (
+            box_positions.Positions.Side.Left,
+            box_positions.Positions.Side.Right,
+        )
         if is_horizontal:
             panel_pixel_length = panel_pixel_bounding_box.height
         else:
@@ -247,7 +250,10 @@ def measure_shared_label_overflow(
     top_pt = 0.0
     for shared_label_placement in resolved_layout.shared_labels:
         text_pixel_bounding_box = shared_label_placement.text.get_window_extent(renderer)
-        is_horizontal = shared_label_placement.side in (box_positions.Positions.Side.Left, box_positions.Positions.Side.Right)
+        is_horizontal = shared_label_placement.side in (
+            box_positions.Positions.Side.Left,
+            box_positions.Positions.Side.Right,
+        )
         if is_horizontal:
             text_pixel_thickness = text_pixel_bounding_box.width
         else:

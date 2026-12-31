@@ -1,5 +1,4 @@
 ## { SCRIPT
-
 """
 Draws each kind of colour palette, made from a registered name and from a list of colours.
 

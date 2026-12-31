@@ -106,7 +106,9 @@ def add_text(
     box_is_faded = box_is_drawn and (box_edge_fade_em > 0.0)
     text_is_rotated = (rotate_deg is not None) and (rotate_deg != 0.0)
     if box_is_faded and text_is_rotated:
-        raise ValueError("a faded box cannot follow rotated text; set `box_edge_fade_em` to 0 or drop `rotate_deg`.")
+        raise ValueError(
+            "a faded box cannot follow rotated text; set `box_edge_fade_em` to 0 or drop `rotate_deg`.",
+        )
     x_anchor = box_positions.as_mpl_ha(x_alignment)
     y_anchor = box_positions.as_mpl_va(y_alignment)
     ## Matplotlib spells the box's padding `pad` inside its style string, so the house name

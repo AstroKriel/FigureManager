@@ -124,7 +124,6 @@ INITIAL_FIGURE_MARGINS: FigureMargins = FigureMargins(
     top_pt=0.0,
 )
 
-
 ##
 ## === MARGINS AND GAPS
 ##

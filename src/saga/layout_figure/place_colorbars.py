@@ -316,7 +316,10 @@ def reposition_colorbars(
 ) -> None:
     """Place every colorbar against where its neighbouring panels now sit."""
     for colorbar_placement in resolved_layout.colorbars:
-        is_horizontal = colorbar_placement.side in (box_positions.Positions.Side.Left, box_positions.Positions.Side.Right)
+        is_horizontal = colorbar_placement.side in (
+            box_positions.Positions.Side.Left,
+            box_positions.Positions.Side.Right,
+        )
         ## the inner gap runs along the edge the bar sits on, across the panel gap
         if is_horizontal:
             figure_length_pt = figure_width_pt
