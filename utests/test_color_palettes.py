@@ -35,10 +35,7 @@ class TestGetColor(unittest.TestCase):
         self,
     ):
         palette = self._make_palette()
-        self.assertEqual(
-            palette.get_color(5.0),
-            palette.mpl_cmap(palette.mpl_norm(5.0)),
-        )
+        self.assertEqual(palette.get_color(5.0), palette.mpl_cmap(palette.mpl_norm(5.0)))
 
     def test_returns_rgba_tuple(
         self,

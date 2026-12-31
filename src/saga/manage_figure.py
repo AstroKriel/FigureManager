@@ -97,10 +97,7 @@ def _compose_figure_params(
         )
     return dataclasses.replace(
         figure_params,
-        figure_layout=dataclasses.replace(
-            figure_layout,
-            panel_gaps=panel_gaps,
-        ),
+        figure_layout=dataclasses.replace(figure_layout, panel_gaps=panel_gaps),
     )
 
 

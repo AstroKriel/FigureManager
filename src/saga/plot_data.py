@@ -174,10 +174,7 @@ class RGBImage:
         self,
     ) -> numpy_typing.NDArray[numpy.floating[typing.Any]]:
         """Return the image as one array of shape (*shape, 3), channels in red, green, blue order."""
-        return numpy.stack(
-            [self.red, self.green, self.blue],
-            axis=-1,
-        )
+        return numpy.stack([self.red, self.green, self.blue], axis=-1)
 
 
 ##
@@ -482,11 +479,7 @@ def _generate_grid(
         axis_bounds=array_axes.y_bounds,
         num_cells=num_rows,
     )
-    grid_x, grid_y = numpy.meshgrid(
-        coords_x,
-        coords_y,
-        indexing="xy",
-    )
+    grid_x, grid_y = numpy.meshgrid(coords_x, coords_y, indexing="xy")
     return grid_x, grid_y
 
 

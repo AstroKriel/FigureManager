@@ -302,10 +302,7 @@ class TestAddInsetColorbar(unittest.TestCase):
     ):
         panel, _ = make_panel_with_inset_colorbar(colorbar_corner=box_positions.Positions.Corner.BottomRight)
         box_artists = get_box_artists(panel=panel)
-        self.assertEqual(
-            len(box_artists),
-            0,
-        )
+        self.assertEqual(len(box_artists), 0)
 
     def test_box_covers_the_bar_ticks_and_label(
         self,
@@ -331,10 +328,7 @@ class TestAddInsetColorbar(unittest.TestCase):
                     box_edge_fade_em=box_edge_fade_em,
                 )
                 box_artists = get_box_artists(panel=panel)
-                self.assertEqual(
-                    len(box_artists),
-                    1,
-                )
+                self.assertEqual(len(box_artists), 1)
                 panel.figure.canvas.draw()
                 renderer = panel.figure.canvas.get_renderer()
                 bar_extent = colorbar.ax.get_window_extent(renderer)
@@ -411,21 +405,9 @@ class TestAddColorbarAlignment(unittest.TestCase):
         panel_box = panel.get_position()
         left_box = left_colorbar.ax.get_position()
         right_box = right_colorbar.ax.get_position()
-        self.assertAlmostEqual(
-            (right_box.x0 - left_box.x1) * figure_width_pt,
-            4.0,
-            places=3,
-        )
-        self.assertAlmostEqual(
-            left_box.x0,
-            panel_box.x0,
-            places=6,
-        )
-        self.assertAlmostEqual(
-            right_box.x1,
-            panel_box.x1,
-            places=6,
-        )
+        self.assertAlmostEqual((right_box.x0 - left_box.x1) * figure_width_pt, 4.0, places=3)
+        self.assertAlmostEqual(left_box.x0, panel_box.x0, places=6)
+        self.assertAlmostEqual(right_box.x1, panel_box.x1, places=6)
 
     def test_inner_gap_between_two_half_bars_on_the_right_holds_after_saving(
         self,
@@ -466,21 +448,9 @@ class TestAddColorbarAlignment(unittest.TestCase):
         panel_box = panel.get_position()
         lower_box = lower_colorbar.ax.get_position()
         upper_box = upper_colorbar.ax.get_position()
-        self.assertAlmostEqual(
-            (upper_box.y0 - lower_box.y1) * figure_height_pt,
-            4.0,
-            places=3,
-        )
-        self.assertAlmostEqual(
-            lower_box.y0,
-            panel_box.y0,
-            places=6,
-        )
-        self.assertAlmostEqual(
-            upper_box.y1,
-            panel_box.y1,
-            places=6,
-        )
+        self.assertAlmostEqual((upper_box.y0 - lower_box.y1) * figure_height_pt, 4.0, places=3)
+        self.assertAlmostEqual(lower_box.y0, panel_box.y0, places=6)
+        self.assertAlmostEqual(upper_box.y1, panel_box.y1, places=6)
 
     def test_rejects_an_inner_gap_on_a_centred_bar(
         self,
@@ -541,26 +511,10 @@ class TestAddColorbarAlignment(unittest.TestCase):
         left_x_max = (left_box.x1 - panel_box.x0) / panel_box.width
         right_x_min = (right_box.x0 - panel_box.x0) / panel_box.width
         right_x_max = (right_box.x1 - panel_box.x0) / panel_box.width
-        self.assertAlmostEqual(
-            left_x_min,
-            0.0,
-            places=2,
-        )
-        self.assertAlmostEqual(
-            left_x_max,
-            0.45,
-            places=2,
-        )
-        self.assertAlmostEqual(
-            right_x_min,
-            0.55,
-            places=2,
-        )
-        self.assertAlmostEqual(
-            right_x_max,
-            1.0,
-            places=2,
-        )
+        self.assertAlmostEqual(left_x_min, 0.0, places=2)
+        self.assertAlmostEqual(left_x_max, 0.45, places=2)
+        self.assertAlmostEqual(right_x_min, 0.55, places=2)
+        self.assertAlmostEqual(right_x_max, 1.0, places=2)
 
     def test_default_alignment_centres_the_bar(
         self,
@@ -584,16 +538,8 @@ class TestAddColorbarAlignment(unittest.TestCase):
             panel=panel,
             colorbar=colorbar,
         )
-        self.assertAlmostEqual(
-            x_min,
-            0.275,
-            places=2,
-        )
-        self.assertAlmostEqual(
-            x_max,
-            0.725,
-            places=2,
-        )
+        self.assertAlmostEqual(x_min, 0.275, places=2)
+        self.assertAlmostEqual(x_max, 0.725, places=2)
 
     def test_rejects_an_alignment_across_the_edge(
         self,

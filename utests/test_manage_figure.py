@@ -67,10 +67,7 @@ class TestMatplotlibBackend(unittest.TestCase):
             code="import matplotlib; from saga import manage_figure; print(matplotlib.get_backend())",
             backend_name="svg",
         )
-        self.assertEqual(
-            printed_text,
-            "svg",
-        )
+        self.assertEqual(printed_text, "svg")
 
     def test_figure_saves_without_a_display(
         self,
@@ -129,10 +126,7 @@ class TestSaveAndCloseFigure_Closing(unittest.TestCase):
                 verbose=False,
             )
             self.assertTrue(figure_path.is_file())
-        self.assertNotIn(
-            figure.number,
-            mpl_pyplot.get_fignums(),
-        )
+        self.assertNotIn(figure.number, mpl_pyplot.get_fignums())
 
     def test_missing_directory_raises_and_closes_figure(
         self,
@@ -146,10 +140,7 @@ class TestSaveAndCloseFigure_Closing(unittest.TestCase):
                     figure_path=figure_path,
                     verbose=False,
                 )
-        self.assertNotIn(
-            figure.number,
-            mpl_pyplot.get_fignums(),
-        )
+        self.assertNotIn(figure.number, mpl_pyplot.get_fignums())
 
 
 class TestGetFigure_Panels(unittest.TestCase):
@@ -166,10 +157,7 @@ class TestGetFigure_Panels(unittest.TestCase):
             num_panel_rows=1,
             num_panel_cols=2,
         )
-        self.assertIs(
-            manage_figure.get_figure(panels=list(panel_grid.flatten())),
-            figure,
-        )
+        self.assertIs(manage_figure.get_figure(panels=list(panel_grid.flatten())), figure)
 
     def test_panels_on_two_figures_raise(
         self,
@@ -206,10 +194,7 @@ class TestPlaceAxisLabels_Sides(unittest.TestCase):
         panel: manage_figure.Panel,
     ) -> None:
         y_tick_params = panel.yaxis.get_tick_params()
-        self.assertEqual(
-            panel.yaxis.get_label_position(),
-            "right",
-        )
+        self.assertEqual(panel.yaxis.get_label_position(), "right")
         self.assertFalse(y_tick_params["labelleft"])
         self.assertTrue(y_tick_params["labelright"])
         self.assertTrue(y_tick_params["left"])
@@ -245,10 +230,7 @@ class TestPlaceAxisLabels_Sides(unittest.TestCase):
             x_label_side=box_positions.Positions.Side.Top,
         )
         x_tick_params = panel.xaxis.get_tick_params()
-        self.assertEqual(
-            panel.xaxis.get_label_position(),
-            "top",
-        )
+        self.assertEqual(panel.xaxis.get_label_position(), "top")
         self.assertTrue(x_tick_params["labeltop"])
         self.assertFalse(x_tick_params["labelbottom"])
 
@@ -262,14 +244,8 @@ class TestPlaceAxisLabels_Sides(unittest.TestCase):
             panel=panel,
             y_label_side=box_positions.Positions.Side.Right,
         )
-        self.assertEqual(
-            panel.xaxis.get_label_position(),
-            x_label_position_before,
-        )
-        self.assertEqual(
-            panel.xaxis.get_tick_params(),
-            x_tick_params_before,
-        )
+        self.assertEqual(panel.xaxis.get_label_position(), x_label_position_before)
+        self.assertEqual(panel.xaxis.get_tick_params(), x_tick_params_before)
 
     def test_y_axis_on_top_raises(
         self,
@@ -301,10 +277,7 @@ class TestPlaceAxisLabels_Sides(unittest.TestCase):
             x_label_side=box_positions.Positions.Side.Bottom,
             y_label_side=box_positions.Positions.Side.Right,
         )
-        self.assertEqual(
-            inset_panel.xaxis.get_label_position(),
-            "bottom",
-        )
+        self.assertEqual(inset_panel.xaxis.get_label_position(), "bottom")
         self._assert_y_axis_on_right(inset_panel)
 
 

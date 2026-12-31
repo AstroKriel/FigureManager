@@ -300,10 +300,7 @@ def main() -> None:
             series_to_draw = all_series
         else:
             series_to_draw = [
-                dataclasses.replace(
-                    all_series[0],
-                    color=SINGLE_SERIES_COLOR,
-                ),
+                dataclasses.replace(all_series[0], color=SINGLE_SERIES_COLOR),
             ]
         for series in series_to_draw:
             plot_series(
