@@ -16,7 +16,7 @@ dependencies = [
 
 [tool.uv.sources]
 heimdall = { git = "https://github.com/AstroKriel/TypeValidator.git", rev = "0529890c8a3e9e11bc2d26561adabb5c88d61e9d" }
-huginn = { git = "https://github.com/AstroKriel/TerminalInterface.git", rev = "4e86a4d7f95cfe19f1f9a22f551d37b4a241d7f2" }
+huginn = { git = "https://github.com/AstroKriel/TerminalInterface.git", rev = "9540073bf81ddb56727739f4d378fc94c4d7f7bd" }
 
 [build-system]
 requires = ["hatchling"]
