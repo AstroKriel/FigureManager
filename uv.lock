@@ -319,7 +319,7 @@ arrays = [
 [[package]]
 name = "huginn"
 version = "0.1.0"
-source = { git = "https://github.com/AstroKriel/TerminalInterface.git?rev=4e86a4d7f95cfe19f1f9a22f551d37b4a241d7f2#4e86a4d7f95cfe19f1f9a22f551d37b4a241d7f2" }
+source = { git = "https://github.com/AstroKriel/TerminalInterface.git?rev=9540073bf81ddb56727739f4d378fc94c4d7f7bd#9540073bf81ddb56727739f4d378fc94c4d7f7bd" }
 dependencies = [
     { name = "heimdall" },
     { name = "rich" },
@@ -924,7 +924,7 @@ requires-dist = [
     { name = "cmasher", specifier = ">=1.9.2" },
     { name = "cycler", specifier = ">=0.12" },
     { name = "heimdall", extras = ["arrays"], git = "https://github.com/AstroKriel/TypeValidator.git?rev=0529890c8a3e9e11bc2d26561adabb5c88d61e9d" },
-    { name = "huginn", git = "https://github.com/AstroKriel/TerminalInterface.git?rev=4e86a4d7f95cfe19f1f9a22f551d37b4a241d7f2" },
+    { name = "huginn", git = "https://github.com/AstroKriel/TerminalInterface.git?rev=9540073bf81ddb56727739f4d378fc94c4d7f7bd" },
     { name = "matplotlib", specifier = ">=3.11" },
     { name = "numpy", specifier = ">=2.2.4" },
 ]
